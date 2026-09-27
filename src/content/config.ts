@@ -33,8 +33,7 @@ const works = defineCollection({
     technical: z.array(labelledValue).default([]),
     support: z.array(z.string()).default([]),
     video: z.object({
-      src: z.string(),
-      poster: z.string().optional(),
+      youtubeUrl: z.string().url(),
       label: z.string(),
     }).optional(),
     gallery: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),

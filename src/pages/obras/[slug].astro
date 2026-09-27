@@ -26,6 +26,35 @@ const statusClass = work.data.status === 'creacion'
   : work.data.status === 'gira'
     ? 'obra-card__tag--gira'
     : '';
+
+function getYoutubeVideoId(url: string) {
+  try {
+    const parsedUrl = new URL(url);
+    const hostname = parsedUrl.hostname.replace(/^www\./, '');
+
+    if (hostname === 'youtu.be') {
+      return parsedUrl.pathname.split('/').filter(Boolean)[0] ?? null;
+    }
+
+    if (hostname === 'youtube.com' || hostname === 'm.youtube.com') {
+      if (parsedUrl.pathname === '/watch') return parsedUrl.searchParams.get('v');
+
+      const [pathType, videoId] = parsedUrl.pathname.split('/').filter(Boolean);
+      if (['embed', 'shorts', 'live'].includes(pathType)) return videoId ?? null;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
+const youtubeVideoId = work.data.video
+  ? getYoutubeVideoId(work.data.video.youtubeUrl)
+  : null;
+const youtubeEmbedUrl = youtubeVideoId
+  ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeVideoId)}?rel=0`
+  : null;
 ---
 
 <BaseLayout title={`${work.data.title} — ${site.name}`} description={work.data.cardDescription}>
@@ -51,18 +80,16 @@ const statusClass = work.data.status === 'creacion'
         <blockquote class="obra-detail__synopsis">{work.data.synopsis}</blockquote>
         <div class="obra-detail__text"><Content /></div>
 
-        {work.data.video && (
+        {work.data.video && youtubeEmbedUrl && (
           <div class="work-video">
-            <video
-              src={work.data.video.src}
-              poster={work.data.video.poster}
-              aria-label={work.data.video.label}
-              controls
-              playsinline
-              preload="metadata"
-            >
-              Tu navegador no admite la reproducción de vídeo.
-            </video>
+            <iframe
+              src={youtubeEmbedUrl}
+              title={work.data.video.label}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
           </div>
         )}
 

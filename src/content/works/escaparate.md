@@ -47,9 +47,10 @@ technical:
 #   - "Residencia — CICUS Sevilla (2022)"
 #   - "Ayuda a la creación — INAEM"
 #   - "Festival de Otoño de Madrid (estreno)"
+
 video:
   label: "Teaser — Escaparate (2026)"
-  src: "/assets/videos/escaparate.mp4"
+  youtubeUrl: "https://youtu.be/-e3OTzZVHuw?si=ud85WankyHvwN7ky"
 gallery:
   - src: "/assets/images/escaparate/Escaparate_1.jpg"
     alt: "Escaparate — foto 1"

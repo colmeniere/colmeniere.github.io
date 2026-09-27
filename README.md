@@ -210,23 +210,25 @@ dossierUrl: "/assets/docs/escaparate/dossier.pdf"
 
 Si no existe un dosier, elimina la línea o déjala comentada poniendo `#` al principio.
 
-## Añadir un vídeo
+## Añadir un vídeo de YouTube
 
-1. Guarda el archivo en `public/assets/videos/`. Usa preferentemente MP4 (vídeo H.264 y audio AAC) para que funcione en la mayoría de navegadores.
-2. Evita espacios y tildes en el nombre del archivo.
-3. En el archivo de la obra, indica la ruta desde `public`:
+El vídeo no se guarda en el repositorio. Primero publícalo en YouTube y después:
+
+1. Abre el vídeo en YouTube y pulsa **Compartir** y **Copiar**.
+2. Abre el archivo de la obra dentro de `src/content/works/`.
+3. Añade estas líneas y pega el enlace en `youtubeUrl`:
 
 ```yaml
 video:
   label: "Teaser — Nombre de la obra"
-  src: "/assets/videos/nombre-de-la-obra.mp4"
+  youtubeUrl: "https://www.youtube.com/watch?v=ID_DEL_VIDEO"
 ```
 
-Opcionalmente, puedes mostrar una imagen antes de reproducir el vídeo:
-
-```yaml
-  poster: "/assets/images/nombre-de-la-obra/cartel.jpg"
-```
+También puedes pegar el enlace corto que ofrece YouTube, por ejemplo
+`https://youtu.be/ID_DEL_VIDEO`. La web lo convertirá automáticamente en un
+reproductor incrustado. Asegúrate de que el vídeo sea **público** u **oculto** y
+de que YouTube permita insertarlo en otras webs. Si no quieres mostrar ningún
+vídeo, elimina o comenta las tres líneas poniendo `#` al principio.
 
 ## Añadir una obra nueva
 
@@ -256,7 +258,8 @@ agenda: []
 - **Una imagen no aparece:** comprueba mayúsculas, minúsculas y extensión. `Foto.jpg` y `foto.jpg` pueden considerarse nombres distintos.
 - **Una fecha no aparece:** revisa que tenga el formato `2026-09-07`, con dos cifras para mes y día.
 - **Una obra no aparece en portada:** comprueba que tenga `featured: true`.
-- **El vídeo queda vacío:** comprueba que el archivo exista dentro de `public/assets/videos/` y que la ruta y la extensión coincidan exactamente.
+- **El vídeo no aparece:** comprueba que `youtubeUrl` sea un enlace completo de YouTube y que las tres líneas tengan la sangría del ejemplo.
+- **YouTube rechaza la reproducción:** revisa en YouTube Studio que el vídeo sea público u oculto y que permita la inserción en otras webs.
 - **Aparecen caracteres extraños:** guarda siempre los archivos con codificación UTF-8.
 
 Si algo deja de funcionar después de un cambio, vuelve al archivo en GitHub, abre **History**, entra en la versión anterior y usa **Revert** si está disponible. También puedes pedir ayuda indicando el archivo editado y el mensaje de error.
