@@ -24,6 +24,7 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link rel="stylesheet" href="/css/main.css" />
+    <slot name="head" />
   </head>
   <body>
     <Nav />
@@ -87,7 +88,7 @@ const {
       const lightbox = document.querySelector('.lightbox');
       const lightboxImage = lightbox && lightbox.querySelector('img');
       if (lightbox && lightboxImage) {
-        document.querySelectorAll('.gallery-grid img').forEach((image) => {
+        document.querySelectorAll('.gallery-grid img, [data-lightbox] img').forEach((image) => {
           image.addEventListener('click', () => {
             lightboxImage.src = image.src;
             lightboxImage.alt = image.alt;
@@ -109,6 +110,22 @@ const {
             document.body.style.overflow = '';
           }
         });
+      }
+
+      // Vídeo de fondo de la portada: solo en pantallas grandes y si no se ha pedido reducir el movimiento.
+      const heroVideo = document.querySelector('[data-video-src]');
+      const wantsMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (heroVideo && wantsMotion && window.matchMedia('(min-width: 768px)').matches) {
+        const iframe = document.createElement('iframe');
+        iframe.src = heroVideo.dataset.videoSrc;
+        iframe.title = 'Vídeo de fondo';
+        iframe.allow = 'autoplay; encrypted-media';
+        iframe.tabIndex = -1;
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.addEventListener('load', () => {
+          window.setTimeout(() => heroVideo.classList.add('ready'), 1200);
+        });
+        heroVideo.appendChild(iframe);
       }
 
       const contactForm = document.querySelector('.contact-form');

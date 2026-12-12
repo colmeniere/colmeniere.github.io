@@ -40,8 +40,33 @@ const works = defineCollection({
     galleryCredit: z.string().optional(),
     pressQuotes: z.array(z.object({ source: z.string(), text: z.string() })).default([]),
     dossierUrl: z.string().optional(),
+    // Nombre de quien firma la obra. Si coincide con la directora, enlaza a su página.
+    creator: z.string().optional(),
     agenda: z.array(agendaEvent).default([]),
   }),
 });
 
-export const collections = { works };
+const image = z.object({ src: z.string(), alt: z.string() });
+
+// Página de la directora: src/content/direccion/laura-lopez-barrera.md
+const direccion = defineCollection({
+  type: 'content',
+  schema: z.object({
+    name: z.string(),
+    role: z.string(),
+    portrait: image,
+    portraitCredit: z.string().optional(),
+    statement: z.string().optional(),
+    shortBio: z.string(),
+    facts: z.array(labelledValue).default([]),
+    timeline: z.array(z.object({ year: z.string(), text: z.string() })).default([]),
+    gallery: z.array(image).default([]),
+    galleryCredit: z.string().optional(),
+    video: z.object({ youtubeUrl: z.string().url(), label: z.string() }).optional(),
+    quotes: z.array(z.object({ source: z.string(), text: z.string() })).default([]),
+    downloads: z.array(z.object({ name: z.string(), detail: z.string(), url: z.string() })).default([]),
+    instagram: z.string().url().optional(),
+  }),
+});
+
+export const collections = { works, direccion };
