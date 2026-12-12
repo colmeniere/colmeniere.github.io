@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { getSite, langFromPath, pageUrl, useUi } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const site = getSite(lang);
+const t = useUi(lang);
+---
+
+<BaseLayout title={`${site.press.title} — ${site.name}`} description={t.pressDescription}>
+  <main>
+    <section class="page-hero">
+      <p class="page-hero__label">{site.press.label}</p>
+      <h1 class="page-hero__title">{site.press.title}</h1>
+      <p class="page-hero__sub">{site.press.intro}</p>
+    </section>
+
+    <div class="section">
+      {site.press.quotes.length > 0 && (
+        <>
+          <SectionHeader label={t.reviews} title={t.pressQuotes} />
+          <div class="press-grid" style="margin-bottom:4rem;">
+            {site.press.quotes.map((quote) => (
+              <div class="press-card">
+                <p class="press-card__source">{quote.source}</p>
+                <p class="press-card__text">{quote.text}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      <SectionHeader label={t.downloads} title={t.professionalMaterial} />
+      <div class="downloads-grid" id="dossier">
+        {site.press.downloads.map((download) => (
+          <a href="#" class="download-card">
+            <span class="download-card__icon">{download.icon}</span>
+            <span class="download-card__name">{download.name}</span>
+            <span class="download-card__type">{download.type}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <ContactStrip title={t.pressTitle} text={t.pressText} href={pageUrl('contact', lang)} label={t.contactPress} />
+  </main>
+</BaseLayout>

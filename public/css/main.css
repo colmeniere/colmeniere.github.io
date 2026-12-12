@@ -1377,3 +1377,19 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Selector de idioma es | en (arriba a la derecha) */
+.nav__right { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.2rem); }
+.lang-switch {
+  display: flex; align-items: center; gap: .45rem;
+  font-size: .75rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--cream-dim);
+}
+.lang-switch__sep { opacity: .45; }
+.lang-switch__link { color: var(--cream-dim); transition: color .2s; padding: .25rem 0; }
+.lang-switch__link:hover { color: var(--cream); }
+.lang-switch__link.is-current { color: var(--cream); font-weight: 500; border-bottom: 1px solid var(--red); }
+@media (max-width: 1020px) {
+  .nav__right { gap: 1rem; }
+  .lang-switch { position: relative; z-index: 101; }
+}

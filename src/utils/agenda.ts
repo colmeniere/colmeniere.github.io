@@ -1,4 +1,3 @@
-import type { CollectionEntry } from 'astro:content';
 
 export type AgendaEntry = {
   date: Date;
@@ -20,7 +19,9 @@ function localDateKey(date: Date) {
   return `${year}-${month}-${day}`;
 }
 
-export function getAgendaEntries(works: CollectionEntry<'works'>[], now = new Date()): AgendaEntry[] {
+type WorkWithAgenda = { id: string; data: { title: string; agenda: { date: string; venue: string; city: string; country: string; label: string; url?: string; title?: string }[] } };
+
+export function getAgendaEntries(works: WorkWithAgenda[], now = new Date()): AgendaEntry[] {
   const today = localDateKey(now);
   return works.flatMap((work) => {
     const workSlug = work.id.replace(/\.[^.]+$/, '');

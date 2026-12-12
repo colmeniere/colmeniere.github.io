@@ -5,6 +5,8 @@ Esta guía explica cómo actualizar la web sin necesidad de saber programar. La 
 - `src/data/site.ts`: textos generales, contacto, redes sociales y datos de la compañía.
 - `src/content/works/`: obras, funciones de la agenda, fotos y dosieres.
 
+La web está en **español** (idioma principal) y en **inglés** (bajo `/en/`). Arriba a la derecha hay un selector `es | en`. Para editar los textos en inglés, mira el apartado [Versión en inglés](#versión-en-inglés).
+
 > [!IMPORTANT]
 > No edites `dist/` ni `node_modules/`. La web se genera desde `src/` y `public/`.
 
@@ -36,6 +38,7 @@ Si la web está conectada a un servicio de publicación automática, el cambio a
 | Fotos | `public/assets/images/` |
 | Dosieres y fichas PDF | `public/assets/docs/` |
 | Colores, tipografías o diseño | `public/css/main.css` (mejor pedir ayuda técnica) |
+| Textos en inglés | Ver [Versión en inglés](#versión-en-inglés) |
 
 ## Cambiar textos generales
 
@@ -266,6 +269,30 @@ gallery: []
 pressQuotes: []
 agenda: []
 ```
+
+## Versión en inglés
+
+Cada archivo en español tiene su pareja en inglés:
+
+| Español | Inglés |
+| --- | --- |
+| `src/data/site.ts` | `src/data/site.en.ts` (misma estructura) |
+| `src/content/works/escaparate.md` | `src/content/works-en/escaparate.md` |
+| `src/content/direccion/laura-lopez-barrera.md` | `src/content/direccion-en/laura-lopez-barrera.md` |
+| Botones y títulos fijos (“Ver obras”, “Próximas funciones”…) | `src/i18n/ui.ts`: cada línea lleva el texto `es` y el `en` juntos |
+
+Reglas sencillas:
+
+- **Si cambias un texto en español, cambia también su traducción** en el archivo inglés.
+- En los archivos ingleses de obras y de Laura **solo hace falta poner los textos traducidos**. Todo lo que no esté (fotos, vídeo, Instagram, fechas…) se toma del archivo español. Si falta una traducción, la web en inglés muestra el texto español en vez de romperse.
+- **La agenda se escribe una sola vez**, en el archivo español de la obra. En inglés aparece sola. Los países y botones (“España”, “Entradas”, “Programa”) se traducen con la lista `agendaWords` al final de `src/i18n/ui.ts`; si añades una función en un país nuevo, añade allí su nombre en inglés.
+- **Fotos:** al añadir una foto a la galería en español, aparece también en inglés. Para traducir su descripción, añade en el archivo inglés una línea con el mismo `src` y el `alt` en inglés.
+- **Ficha artística (`credits`):** en inglés se escribe la lista completa, con los cargos traducidos. Si cambias la ficha en español, cámbiala también en inglés.
+- **Obra nueva:** crea también `src/content/works-en/nombre-de-la-obra.md` con el mismo nombre de archivo que la española y copia la estructura de `escaparate.md`.
+- **Menú:** el menú inglés está en `navLinks` de `site.en.ts`. Si muestras u ocultas una página en español, haz lo mismo allí.
+- Las líneas con `REVISAR` marcan traducciones que conviene que alguien de la compañía revise.
+
+Las direcciones en inglés son: `/en/`, `/en/works/`, `/en/laura-lopez-barrera/`, `/en/agenda/`, `/en/company/`, `/en/contact/` (y, si se activan, `/en/gallery/`, `/en/press/`, `/en/workshops/`). Las páginas en sí están en `src/views/` y las comparten los dos idiomas.
 
 ## Errores habituales
 

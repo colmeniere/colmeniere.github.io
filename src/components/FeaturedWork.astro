@@ -1,15 +1,17 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { DIRECTOR_PATH, getDirector, workSlug } from '../utils/direccion';
+import { langFromPath, pageUrl, useUi, workUrl, type LocalizedWork } from '../i18n';
+import { getDirector, workSlug } from '../utils/direccion';
 
-const { work, reverse = false } = Astro.props as { work: CollectionEntry<'works'>; reverse?: boolean };
+const { work, reverse = false } = Astro.props as { work: LocalizedWork; reverse?: boolean };
+const lang = langFromPath(Astro.url.pathname);
+const t = useUi(lang);
 const director = await getDirector();
-const href = `/obras/${workSlug(work.id)}/`;
+const href = workUrl(workSlug(work.id), lang);
 const creatorIsDirector = director && work.data.creator === director.data.name;
 const facts = [work.data.duration, work.data.performers, work.data.format].filter(Boolean);
 ---
 
-<section class:list={['feature', { 'feature--reverse': reverse }]} aria-label={`Obra destacada: ${work.data.title}`}>
+<section class:list={['feature', { 'feature--reverse': reverse }]} aria-label={`${t.featuredWork}: ${work.data.title}`}>
   <a href={href} class="feature__media" tabindex="-1" aria-hidden="true">
     <img src={work.data.headerImage} alt="" loading="lazy" />
   </a>
@@ -20,7 +22,7 @@ const facts = [work.data.duration, work.data.performers, work.data.format].filte
     <h2 class="feature__title"><a href={href}>{work.data.title}</a></h2>
     {work.data.creator && (
       <p class="feature__creator">
-        Una creación de {creatorIsDirector ? <a href={DIRECTOR_PATH}>{work.data.creator}</a> : work.data.creator}
+        {t.aWorkBy} {creatorIsDirector ? <a href={pageUrl('director', lang)}>{work.data.creator}</a> : work.data.creator}
       </p>
     )}
     <p class="feature__desc">{work.data.cardDescription}</p>
@@ -28,8 +30,8 @@ const facts = [work.data.duration, work.data.performers, work.data.format].filte
       {facts.map((fact) => <li>{fact}</li>)}
     </ul>
     <div class="feature__actions">
-      <a href={href} class="btn btn--primary">Descubrir la obra</a>
-      {work.data.video && <a href={`${href}#teaser`} class="btn btn--outline">Ver teaser</a>}
+      <a href={href} class="btn btn--primary">{t.discoverWork}</a>
+      {work.data.video && <a href={`${href}#teaser`} class="btn btn--outline">{t.watchTeaser}</a>}
     </div>
   </div>
 </section>

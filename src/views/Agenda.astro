@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AgendaItem from '../components/AgendaItem.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { getAgendaEntries, sortPast, sortUpcoming } from '../utils/agenda';
+import { getSite, getWorks, langFromPath, pageUrl, useUi } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const site = getSite(lang);
+const t = useUi(lang);
+const works = await getWorks(lang);
+const agendaEntries = getAgendaEntries(works);
+const upcoming = sortUpcoming(agendaEntries);
+const past = sortPast(agendaEntries);
+---
+
+<BaseLayout title={`${t.agenda} — ${site.name}`} description={t.agendaDescription}>
+  <main>
+    <section class="page-hero">
+      <p class="page-hero__label">{t.agendaLabel}</p>
+      <h1 class="page-hero__title">{t.agenda}</h1>
+      <p class="page-hero__sub">{t.agendaIntro}</p>
+    </section>
+
+    <div class="section">
+      <SectionHeader label={t.upcoming} title={t.onTour} />
+      <div class="agenda-list" role="list" aria-label={t.upcomingShows}>
+        {upcoming.map((item) => <AgendaItem item={item} />)}
+        {upcoming.length === 0 && <p class="agenda-empty">{t.noUpcoming}</p>}
+      </div>
+
+      <div style="margin-top:5rem;">
+        <SectionHeader label={t.past} title={t.tourHistory} />
+        <div class="agenda-list" role="list" aria-label={t.pastShows}>
+          {past.map((item) => <AgendaItem item={item} />)}
+          {past.length === 0 && <p class="agenda-empty">{t.noPast}</p>}
+        </div>
+      </div>
+    </div>
+
+    <ContactStrip title={t.bookCompanyTitle} text={t.bookCompanyText} href={pageUrl('contact', lang)} label={t.writeCompany} />
+  </main>
+</BaseLayout>

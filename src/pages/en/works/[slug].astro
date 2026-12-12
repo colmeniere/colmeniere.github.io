@@ -1,0 +1,13 @@
+---
+// El contenido de esta página está en src/views/Work.astro (compartido por español e inglés).
+import Page from '../../../views/Work.astro';
+import { getCollection } from 'astro:content';
+import { workSlug } from '../../../utils/direccion';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.map((work) => ({ params: { slug: workSlug(work.id) } }));
+}
+---
+
+<Page slug={Astro.params.slug} />

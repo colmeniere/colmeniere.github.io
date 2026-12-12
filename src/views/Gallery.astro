@@ -1,0 +1,66 @@
+---
+import { readdirSync } from 'node:fs';
+import { extname, join, relative, sep } from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import { getSite, langFromPath, pageUrl, useUi } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const site = getSite(lang);
+const t = useUi(lang);
+
+const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']);
+const imagesRoot = join(process.cwd(), 'public', 'assets', 'images');
+
+function collectImages(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = join(directory, entry.name);
+    if (entry.isDirectory()) return collectImages(fullPath);
+    return imageExtensions.has(extname(entry.name).toLowerCase()) ? [fullPath] : [];
+  });
+}
+
+const images = collectImages(imagesRoot)
+  .map((filePath) => {
+    const relativePath = relative(imagesRoot, filePath);
+    const parts = relativePath.split(sep);
+
+    return {
+      src: `/assets/images/${parts.map(encodeURIComponent).join('/')}`,
+      collection: parts.slice(0, -1).join(' / '),
+      nested: parts.length > 1,
+    };
+  })
+  .filter((image) => image.nested)
+  .sort((a, b) => a.src.localeCompare(b.src, 'es', { numeric: true }));
+---
+
+<BaseLayout title={`${t.gallery} — ${site.name}`} description={t.galleryDescription}>
+  <main>
+    <section class="page-hero">
+      <p class="page-hero__label">{t.galleryLabel}</p>
+      <h1 class="page-hero__title">{t.gallery}</h1>
+      <p class="page-hero__sub">{t.galleryIntro}</p>
+    </section>
+
+    <section class="section" aria-label={t.photoArchive}>
+      <p class="gallery-archive__count">{images.length} {images.length === 1 ? t.image : t.imagesLower}</p>
+      {images.length > 0 ? (
+        <div class="gallery-grid gallery-archive">
+          {images.map((image, index) => (
+            <figure class="gallery-archive__item">
+              <img src={image.src} alt={`${image.collection}, ${t.image} ${index + 1}`} loading="lazy" decoding="async" />
+              <figcaption>
+                <small>{image.collection}</small>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <p class="gallery-archive__empty">{t.noImages}</p>
+      )}
+    </section>
+
+    <ContactStrip title={t.needImagesTitle} text={t.needImagesText} href={pageUrl('contact', lang)} label={t.requestMaterial} />
+  </main>
+</BaseLayout>
