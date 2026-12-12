@@ -30,9 +30,8 @@ export const site = {
     title: ['La', 'Colmena', 'CIA'],
     tagline:
       'Emergemos de la danza como compañía. El movimiento de la desesperanza. Perfectos, rotos, vacíos y ruidosos.',
-    // quote:
-    //   'Una coreógrafa que hace pensar al cuerpo antes que al ojo. Raramente el movimiento ha sido tan necesario.',
-    // quoteSource: 'El País — Festival de Otoño, Madrid',
+    // quote: 'Texto de la crítica.',
+    // quoteSource: 'Nombre del medio',
     companyTitle: 'Un lenguaje construido desde adentro',
     companyParagraphs: [
       'La Colmena CIA nace de la necesidad de crear un espacio escénico donde lo colectivo y lo individual coexisten en tensión creativa. La compañía trabaja desde la investigación corporal, el análisis del movimiento y la colaboración interdisciplinar.',
@@ -79,27 +78,11 @@ export const site = {
     title: 'Prensa & Profesionales',
     intro:
       'Descarga dossiers, fichas técnicas y material gráfico. Para entrevistas y acreditaciones, escribe directamente al equipo.',
-    quotes: [
-      {
-        source: 'El País',
-        text: 'Una coreógrafa que hace pensar al cuerpo antes que al ojo. Raramente el movimiento ha sido tan necesario como en Enjambre.',
-      },
-      {
-        source: 'Jot Down',
-        text: 'La Colmena construye paisajes físicos donde el tiempo se dilata hasta hacerse materia.',
-      },
-      {
-        source: 'Culturamas',
-        text: 'Umbral es un solo que tiene la textura de lo inevitable. Un cuerpo solo en el escenario que vale por siete.',
-      },
-    ],
+    // Añade aquí críticas reales: { source: 'Nombre del medio', text: 'Texto de la crítica.' },
+    quotes: [],
     downloads: [
       { name: 'Dossier general', type: 'PDF · La Colmena CIA · 2024', icon: '📄' },
-      // { name: 'Dossier Enjambre', type: 'PDF · 2023', icon: '📄' },
-      // { name: 'Dossier Umbral', type: 'PDF · 2021', icon: '📄' },
-      // { name: 'Ficha técnica — Enjambre', type: 'PDF · Rider técnico completo', icon: '⚙️' },
-      // { name: 'Ficha técnica — Umbral', type: 'PDF · Rider técnico completo', icon: '⚙️' },
-      // { name: 'Fotos en alta resolución', type: 'ZIP · Enjambre + Umbral · Créditos incluidos', icon: '🖼' },
+      // { name: 'Fotos en alta resolución', type: 'ZIP · Escaparate · Créditos incluidos', icon: '🖼' },
       // { name: 'Logo La Colmena CIA', type: 'PNG / SVG · Fondo claro y oscuro', icon: '🎨' },
       // { name: 'Bio corta — compañía y directora', type: 'DOCX · ES / EN', icon: '📝' },
     ],
