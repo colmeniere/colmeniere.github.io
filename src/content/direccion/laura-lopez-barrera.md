@@ -11,8 +11,9 @@ portrait:
   alt: "Laura López Barrera en escena con vestido rojo, la cabeza echada hacia atrás"
 portraitCredit: "Foto: archivo de compañía"
 
-# Frase grande que aparece en cursiva en su página y en la portada.
-statement: "Hacemos danza porque todavía no sabemos decir con palabras lo que el cuerpo ya ha entendido."
+# Frase de Laura, en primera persona. Aparece en grande en su página y en la portada.
+# Quita el # del principio y escribe su frase entre comillas.
+# statement: "Frase de Laura."
 
 # Biografía corta: la que se usa en la portada y en programas de mano (unas 60 palabras).
 shortBio: "Laura López Barrera (Sevilla, 2003) es bailarina y creadora formada en Flamenco, con un lenguaje que fusiona tradición y contemporaneidad. Fundadora y directora de La Colmena CIA, su trayectoria combina creación propia, escena y docencia."
