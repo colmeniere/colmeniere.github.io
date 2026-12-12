@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactStrip from '../../components/ContactStrip.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import { site } from '../../data/site';
+import { getCollection, render } from 'astro:content';
+import { getDirector, workSlug } from '../../utils/direccion';
+import { youtubeEmbedUrl } from '../../utils/youtube';
+
+const director = await getDirector();
+const { Content } = await render(director);
+const d = director.data;
+
+// Obras en las que aparece en la ficha artística, con sus funciones en ellas.
+const works = (await getCollection('works'))
+  .map((work) => ({
+    work,
+    roles: work.data.credits.filter((credit) => credit.name.includes(d.name)).map((credit) => credit.role),
+  }))
+  .filter(({ work, roles }) => roles.length > 0 || work.data.creator === d.name)
+  .sort((a, b) => b.work.data.year - a.work.data.year);
+
+const videoUrl = d.video ? youtubeEmbedUrl(d.video.youtubeUrl) : null;
+const pageUrl = new URL('/laura-lopez-barrera/', Astro.site ?? 'https://lacolmenacia.com').toString();
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: d.name,
+  jobTitle: d.role,
+  description: d.shortBio,
+  image: new URL(d.portrait.src, pageUrl).toString(),
+  url: pageUrl,
+  worksFor: { '@type': 'PerformingGroup', name: site.name, url: new URL('/', pageUrl).toString() },
+  ...(d.instagram ? { sameAs: [d.instagram] } : {}),
+};
+---
+
+<BaseLayout
+  title={`${d.name} — coreógrafa y directora de ${site.name}`}
+  description={d.shortBio}
+  image={d.portrait.src}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} slot="head" />
+  <main class="laura">
+    <section class="laura-hero" aria-labelledby="laura-title">
+      <div class="laura-hero__portrait">
+        <img src={d.portrait.src} alt={d.portrait.alt} fetchpriority="high" />
+        {d.portraitCredit && <p class="laura-hero__credit">{d.portraitCredit}</p>}
+      </div>
+      <div class="laura-hero__text">
+        <p class="page-hero__label">Dirección artística</p>
+        <h1 id="laura-title" class="laura-hero__name">
+          {d.name.split(' ').slice(0, 1).join(' ')}<br />
+          <span>{d.name.split(' ').slice(1).join(' ')}</span>
+        </h1>
+        <p class="laura-hero__role">{d.role}</p>
+        <p class="laura-hero__bio">{d.shortBio}</p>
+        <div class="laura-hero__actions">
+          <a href="#biografia" class="btn btn--primary">Biografía</a>
+          {works.length > 0 && <a href="#creaciones" class="btn btn--outline">Creaciones</a>}
+          {d.instagram && <a href={d.instagram} class="btn btn--outline" target="_blank" rel="noopener noreferrer">Instagram</a>}
+        </div>
+      </div>
+    </section>
+
+    {d.statement && (
+      <section class="statement" aria-label="Declaración artística">
+        <blockquote class="statement__text reveal">«{d.statement}»</blockquote>
+        <p class="statement__source">— {d.name}</p>
+      </section>
+    )}
+
+    <section class="section" id="biografia" aria-labelledby="bio-title">
+      <SectionHeader label="Sobre Laura" title="Biografía" id="bio-title" />
+      <div class="laura-bio">
+        <div class="laura-bio__text reveal"><Content /></div>
+        {d.facts.length > 0 && (
+          <aside class="ficha laura-bio__facts reveal" aria-label="Datos">
+            <p class="ficha__title">En breve</p>
+            {d.facts.map((fact) => (
+              <div class="ficha__row"><span class="ficha__key">{fact.label}</span><span class="ficha__val">{fact.value}</span></div>
+            ))}
+          </aside>
+        )}
+      </div>
+    </section>
+
+    {d.timeline.length > 0 && (
+      <section class="section section--tight" aria-labelledby="trayectoria-title">
+        <SectionHeader label="Recorrido" title="Trayectoria" id="trayectoria-title" />
+        <ol class="timeline" aria-label={`Trayectoria de ${d.name}`}>
+          {d.timeline.map((item) => (
+            <li class="timeline__item">
+              <time class="timeline__year" datetime={item.year}>{item.year}</time>
+              <span class="timeline__marker" aria-hidden="true"></span>
+              <p class="timeline__text">{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {works.length > 0 && (
+      <section class="section--dark" id="creaciones" aria-labelledby="creaciones-title">
+        <div class="section">
+          <SectionHeader label="Repertorio" title="Creaciones" id="creaciones-title" linkHref="/obras/" linkText="Todas las obras →" />
+          <div class="creations">
+            {works.map(({ work, roles }) => (
+              <a href={`/obras/${workSlug(work.id)}/`} class="creation reveal">
+                <img src={work.data.headerImage} alt="" loading="lazy" />
+                <div class="creation__text">
+                  <p class="creation__year">{work.data.year} · {work.data.statusLabel}</p>
+                  <h3 class="creation__title">{work.data.title}</h3>
+                  {roles.length > 0 && <p class="creation__roles">{roles.join(' · ')}</p>}
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {d.gallery.length > 0 && (
+      <section class="section" aria-labelledby="escena-title">
+        <SectionHeader label="Galería" title="En escena" id="escena-title" />
+        <div class="mosaic" data-lightbox>
+          {d.gallery.map((image) => <img src={image.src} alt={image.alt} loading="lazy" />)}
+        </div>
+        {d.galleryCredit && <p class="work-caption">{d.galleryCredit}</p>}
+      </section>
+    )}
+
+    {d.video && videoUrl && (
+      <section class="section section--tight" aria-labelledby="video-title">
+        <SectionHeader label="Vídeo" title="Laura en movimiento" id="video-title" />
+        <div class="work-video">
+          <iframe src={videoUrl} title={d.video.label} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </section>
+    )}
+
+    {d.quotes.length > 0 && (
+      <section class="section section--tight" aria-labelledby="dicen-title">
+        <SectionHeader label="Prensa" title="Lo que dicen de ella" id="dicen-title" />
+        <div class="press-grid">
+          {d.quotes.map((quote) => (
+            <article class="press-card">
+              <p class="press-card__source">{quote.source}</p>
+              <p class="press-card__text">{quote.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {d.downloads.length > 0 && (
+      <section class="section section--tight" aria-labelledby="descargas-title">
+        <SectionHeader label="Para medios" title="Descargas" id="descargas-title" />
+        <div class="downloads-grid">
+          {d.downloads.map((item) => (
+            <a href={item.url} class="download-item" download>
+              <span class="download-item__name">{item.name}</span>
+              <span class="download-item__type">{item.detail}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <ContactStrip
+      title={`Contactar con ${d.name.split(' ')[0]}`}
+      text="Para creaciones, colaboraciones, docencia o entrevistas, escribe a la compañía."
+      href="/contacto/"
+      label="Escribir →"
+    />
+  </main>
+</BaseLayout>

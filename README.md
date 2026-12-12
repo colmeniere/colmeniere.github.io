@@ -27,7 +27,10 @@ Si la web está conectada a un servicio de publicación automática, el cambio a
 | Nombre, descripción general o menú | `src/data/site.ts` |
 | Correo, ciudad o Instagram | `src/data/site.ts` |
 | Portada | `src/data/site.ts`, apartado `home` |
-| Biografía, trayectoria o equipo | `src/data/site.ts`, apartado `company` |
+| Página de Laura (biografía, trayectoria, fotos, vídeo) | `src/content/direccion/laura-lopez-barrera.md` |
+| Vídeo y foto de fondo de la portada | `src/data/site.ts`, apartado `home` (`heroVideo`, `heroImage`) |
+| Textos y línea de tiempo de la compañía | `src/data/site.ts`, apartado `company` |
+| Equipo de la compañía | Se crea solo con la ficha artística (`credits`) de cada obra |
 | Datos de una obra | `src/content/works/nombre-de-la-obra.md` |
 | Fechas de la agenda | El archivo de la obra correspondiente en `src/content/works/` |
 | Fotos | `public/assets/images/` |
@@ -82,6 +85,18 @@ En `socialLinks`, modifica el enlace completo que aparece en `href`. Para activa
 ```ts
 { href: 'https://www.instagram.com/lacolmena.cia', label: 'Instagram' },
 ```
+
+## Editar la página de Laura
+
+Todo lo de su página está en `src/content/direccion/laura-lopez-barrera.md`:
+
+- Arriba, entre las dos líneas `---`, están los datos: cargo, retrato, frase destacada, biografía corta, datos rápidos, trayectoria, fotos, vídeo, citas y descargas. Cada apartado tiene un comentario (líneas que empiezan por `#`) que explica para qué sirve.
+- Debajo de la segunda línea `---` va la biografía larga, como texto normal. Deja una línea en blanco entre párrafos.
+- Para activar un apartado que está comentado (vídeo, citas, descargas, Instagram), quita el `#` del principio de sus líneas y cambia los textos de ejemplo.
+- Si un apartado está vacío o comentado, no aparece en la web.
+- Sus fotos van en `public/assets/images/laura/`.
+
+En cada obra, la línea `creator: "Laura López Barrera"` muestra "Una creación de Laura López Barrera" con un enlace a su página.
 
 ## Actualizar una obra
 

@@ -5,9 +5,10 @@ export const site = {
     'La Colmena CIA es una compañía de danza con un lenguaje artístico propio, en gira por festivales y teatros nacionales e internacionales.',
   navLinks: [
     { href: '/obras/', label: 'Obras' },
+    { href: '/laura-lopez-barrera/', label: 'Laura López Barrera' },
     { href: '/agenda/', label: 'Agenda' },
     { href: '/compania/', label: 'Compañía' },
-    { href: '/galeria/', label: 'Galería' },
+    // { href: '/galeria/', label: 'Galería' },
     // { href: '/prensa/', label: 'Prensa' },
     // { href: '/talleres/', label: 'Talleres' },
     { href: '/contacto/', label: 'Contacto', cta: true },
@@ -26,12 +27,26 @@ export const site = {
     city: 'Sevilla, España',
   },
   home: {
-    eyebrow: 'Compañía de danza',
+    eyebrow: 'Compañía de danza · Sevilla',
+    // Foto de fondo de la portada (se ve mientras carga el vídeo y en móviles).
+    heroImage: '/assets/images/escaparate/Escaparate_11.jpg',
+    // Vídeo de fondo de la portada: enlace de YouTube. Se reproduce sin sonido y en bucle.
+    // heroVideoStart: segundo del vídeo desde el que empieza (por ejemplo 12).
+    heroVideo: 'https://youtu.be/-e3OTzZVHuw',
+    heroVideoStart: 0,
+    // Fotos de la franja de imágenes de la portada.
+    photoStrip: [
+      { src: '/assets/images/escaparate/Escaparate_1.jpg', alt: 'Bailarinas apiladas en una torre humana bajo una luz cálida' },
+      { src: '/assets/images/escaparate/Escaparate_6.jpg', alt: 'Tres bailarinas con los brazos levantados, luz azul' },
+      { src: '/assets/images/escaparate/Escaparate_10.jpg', alt: 'Siluetas de bailarinas entre estructuras metálicas' },
+      { src: '/assets/images/escaparate/Escaparate_5.jpg', alt: 'Bailarinas con los brazos en alto sobre un fondo ámbar' },
+    ],
     title: ['La', 'Colmena', 'CIA'],
     tagline:
       'Emergemos de la danza como compañía. El movimiento de la desesperanza. Perfectos, rotos, vacíos y ruidosos.',
-    // quote: 'Texto de la crítica.',
-    // quoteSource: 'Nombre del medio',
+    // Cita de prensa destacada en la portada. Déjala vacía ('') para ocultarla.
+    quote: '',
+    quoteSource: '',
     companyTitle: 'Un lenguaje construido desde adentro',
     companyParagraphs: [
       'La Colmena CIA nace de la necesidad de crear un espacio escénico donde lo colectivo y lo individual coexisten en tensión creativa. La compañía trabaja desde la investigación corporal, el análisis del movimiento y la colaboración interdisciplinar.',
@@ -43,35 +58,13 @@ export const site = {
     title: 'Compañía',
     intro:
       'Una práctica escénica que parte del cuerpo como archivo, como pregunta y como forma de pensamiento.',
-    portraitCredit: 'Foto: archivo de compañía',
-    portrait: '/assets/images/coreografa.jpg',
-    bioTitle: 'Coreógrafa y directora',
-    bioLead:
-      'Laura López Barrera (Sevilla, 2003) es bailarina y creadora formada en Flamenco, con un lenguaje que fusiona tradición y contemporaneidad.',
-    bioParagraphs: [
-       'Su trayectoria combina creación propia, escena y docencia, construyendo una danza atravesada por la emoción y la reflexión social.' 
-    ],
     timeline: [
       { year: '2026', text: 'Estreno de la obra Escaparate' },
       { year: '2025', text: 'Fundación de La Colmena CIA.' },
     ],
     statement:
       'Hacemos danza porque todavía no sabemos decir con palabras lo que el cuerpo ya ha entendido. La Colmena es un espacio donde lo que no cabe en el lenguaje encuentra su forma.',
-    team: [
-      { role: 'Intérpretes', detail: 'Equipo ampliado según cada producción' },
-      { role: 'Iluminación', detail: 'Colaboración técnica por obra' },
-      { role: 'Producción', detail: 'Gestión y distribución' },
-      { role: 'Dramaturgia', detail: 'Asesoría y acompañamiento' },
-      { role: 'Fotografía', detail: 'Archivo y documentación' },
-    ],
-    collaborators: [
-      'Música y composición',
-      'Diseño de luz',
-      'Vestuario',
-      'Espacio escénico',
-      'Vídeo',
-      'Imagen gráfica',
-    ],
+    // El equipo se muestra solo a partir de la ficha artística de cada obra.
   },
   press: {
     label: 'Para programadores y medios',

@@ -5,164 +5,146 @@ import AgendaItem from '../../components/AgendaItem.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import { site } from '../../data/site';
 import { getAgendaEntries, sortPast, sortUpcoming } from '../../utils/agenda';
+import { DIRECTOR_PATH, getDirector, workSlug } from '../../utils/direccion';
+import { youtubeEmbedUrl } from '../../utils/youtube';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
   const works = await getCollection('works');
   return works.map((work) => ({
-    params: { slug: work.id.replace(/\.[^.]+$/, '') },
+    params: { slug: workSlug(work.id) },
     props: { work },
   }));
 }
 
 const { work } = Astro.props as { work: CollectionEntry<'works'> };
+const w = work.data;
 const { Content } = await render(work);
 const events = getAgendaEntries([work]);
 const upcoming = sortUpcoming(events);
 const past = sortPast(events);
-const statusClass = work.data.status === 'creacion'
-  ? 'obra-card__tag--creacion'
-  : work.data.status === 'gira'
-    ? 'obra-card__tag--gira'
-    : '';
+const director = await getDirector();
+const creatorIsDirector = director && w.creator === director.data.name;
+const videoUrl = w.video ? youtubeEmbedUrl(w.video.youtubeUrl) : null;
 
-function getYoutubeVideoId(url: string) {
-  try {
-    const parsedUrl = new URL(url);
-    const hostname = parsedUrl.hostname.replace(/^www\./, '');
-
-    if (hostname === 'youtu.be') {
-      return parsedUrl.pathname.split('/').filter(Boolean)[0] ?? null;
-    }
-
-    if (hostname === 'youtube.com' || hostname === 'm.youtube.com') {
-      if (parsedUrl.pathname === '/watch') return parsedUrl.searchParams.get('v');
-
-      const [pathType, videoId] = parsedUrl.pathname.split('/').filter(Boolean);
-      if (['embed', 'shorts', 'live'].includes(pathType)) return videoId ?? null;
-    }
-  } catch {
-    return null;
-  }
-
-  return null;
-}
-
-const youtubeVideoId = work.data.video
-  ? getYoutubeVideoId(work.data.video.youtubeUrl)
-  : null;
-const youtubeEmbedUrl = youtubeVideoId
-  ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeVideoId)}?rel=0`
-  : null;
+const facts = [
+  { label: 'Año', value: String(w.year) },
+  { label: 'Duración', value: w.duration },
+  { label: 'Formato', value: w.format },
+  { label: 'Intérpretes', value: w.performers },
+  { label: 'Idioma', value: w.language },
+  { label: 'Disponibilidad', value: w.availability },
+].filter((fact) => fact.value);
 ---
 
-<BaseLayout title={`${work.data.title} — ${site.name}`} description={work.data.cardDescription}>
+<BaseLayout title={`${w.title} — ${site.name}`} description={w.cardDescription} image={w.headerImage}>
   <main>
-    <section class="page-hero work-hero" style={`--work-header-image: url("${work.data.headerImage}")`}>
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="hero__pattern" aria-hidden="true"></div>
-      <div class="work-hero__content">
-        <p class="page-hero__label"><a href="/obras/">Obras</a> / {work.data.title}</p>
-        <div class="work-hero__heading">
-          <div>
-            <span class:list={["obra-card__tag", statusClass]}>{work.data.statusLabel}</span>
-            <h1 class="page-hero__title">{work.data.title}</h1>
-          </div>
-          <a href="/contacto/" class="btn btn--primary">Consultar disponibilidad</a>
+    <section class="work-hero2" aria-labelledby="work-title">
+      <img class="work-hero2__img" src={w.headerImage} alt="" fetchpriority="high" />
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="work-hero2__content">
+        <p class="page-hero__label"><a href="/obras/">Obras</a> / {w.statusLabel}</p>
+        <h1 id="work-title" class="work-hero2__title">{w.title}</h1>
+        {w.creator && (
+          <p class="work-hero2__creator">
+            Una creación de {creatorIsDirector ? <a href={DIRECTOR_PATH}>{w.creator}</a> : w.creator}
+          </p>
+        )}
+        <div class="hero__actions">
+          {videoUrl && <a href="#teaser" class="btn btn--primary">Ver teaser</a>}
+          {w.dossierUrl && <a href={w.dossierUrl} class="btn btn--outline">Descargar dossier</a>}
         </div>
       </div>
     </section>
 
-    <div class="obra-detail">
-      <div class="obra-detail__main">
-        <p class="obra-detail__year">{work.data.year}</p>
-        <blockquote class="obra-detail__synopsis">{work.data.synopsis}</blockquote>
-        <div class="obra-detail__text"><Content /></div>
-
-        {work.data.video && youtubeEmbedUrl && (
-          <div class="work-video">
-            <iframe
-              src={youtubeEmbedUrl}
-              title={work.data.video.label}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-        )}
-
-        {work.data.gallery.length > 0 && (
-          <section class="work-section" aria-labelledby="gallery-title">
-            <span class="section__label" id="gallery-title">Galería</span>
-            <div class="gallery-grid">
-              {work.data.gallery.map((image) => <img src={image.src} alt={image.alt} loading="lazy" />)}
-            </div>
-            {work.data.galleryCredit && <p class="work-caption">{work.data.galleryCredit}</p>}
-          </section>
-        )}
-
-        {work.data.pressQuotes.length > 0 && (
-          <section class="work-section" aria-labelledby="press-title">
-            <span class="section__label" id="press-title">Prensa</span>
-            <div class="press-grid">
-              {work.data.pressQuotes.map((quote) => (
-                <article class="press-card">
-                  <p class="press-card__source">{quote.source}</p>
-                  <p class="press-card__text">{quote.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <div class="work-cta">
-          <p>¿Te interesa programar esta obra?</p>
-          <h2>Consulta disponibilidad y condiciones</h2>
-          <div>
-            <a href="/contacto/" class="btn btn--primary">Contactar para contratación</a>
-            <a href={work.data.dossierUrl ?? '/prensa/#dossier'} class="btn btn--outline">Solicitar dossier</a>
-          </div>
+    <dl class="facts-bar">
+      {facts.map((fact) => (
+        <div class="facts-bar__item">
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
         </div>
-      </div>
+      ))}
+    </dl>
 
-      <aside class="obra-detail__sidebar">
-        <div class="ficha">
-          <p class="ficha__title">Ficha de la obra</p>
-          <div class="ficha__row"><span class="ficha__key">Año</span><span class="ficha__val">{work.data.year}</span></div>
-          <div class="ficha__row"><span class="ficha__key">Duración</span><span class="ficha__val">{work.data.duration}</span></div>
-          <div class="ficha__row"><span class="ficha__key">Formato</span><span class="ficha__val">{work.data.format}</span></div>
-          {work.data.performers && <div class="ficha__row"><span class="ficha__key">Intérpretes</span><span class="ficha__val">{work.data.performers}</span></div>}
-          <div class="ficha__row"><span class="ficha__key">Estado</span><span class="ficha__val">{work.data.statusLabel}</span></div>
-          {work.data.language && <div class="ficha__row"><span class="ficha__key">Idioma</span><span class="ficha__val">{work.data.language}</span></div>}
-          <div class="ficha__row"><span class="ficha__key">Disponibilidad</span><span class="ficha__val">{work.data.availability}</span></div>
+    <section class="section work-intro" aria-label="Sobre la obra">
+      <p class="work-intro__synopsis reveal">{w.synopsis}</p>
+      <div class="work-intro__text reveal"><Content /></div>
+    </section>
+
+    {w.video && videoUrl && (
+      <section class="work-teaser" id="teaser" aria-label={w.video.label}>
+        <div class="work-video">
+          <iframe
+            src={videoUrl}
+            title={w.video.label}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
         </div>
+        <p class="work-caption">{w.video.label}</p>
+      </section>
+    )}
 
-        {work.data.credits.length > 0 && (
+    {w.gallery.length > 0 && (
+      <section class="section" aria-labelledby="gallery-title">
+        <SectionHeader label="Galería" title="Imágenes" id="gallery-title" />
+        <div class="mosaic" data-lightbox>
+          {w.gallery.map((image) => <img src={image.src} alt={image.alt} loading="lazy" />)}
+        </div>
+        {w.galleryCredit && <p class="work-caption">{w.galleryCredit}</p>}
+      </section>
+    )}
+
+    {w.pressQuotes.length > 0 && (
+      <section class="section section--tight" aria-labelledby="press-title">
+        <SectionHeader label="Prensa" title="Han dicho" id="press-title" />
+        <div class="press-grid">
+          {w.pressQuotes.map((quote) => (
+            <article class="press-card">
+              <p class="press-card__source">{quote.source}</p>
+              <p class="press-card__text">{quote.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="section section--tight" aria-labelledby="fichas-title">
+      <SectionHeader label="Para programadores" title="Fichas" id="fichas-title" />
+      <div class="fichas">
+        {w.credits.length > 0 && (
           <div class="ficha">
             <p class="ficha__title">Ficha artística</p>
-            {work.data.credits.map((credit) => <div class="ficha__row"><span class="ficha__key">{credit.role}</span><span class="ficha__val">{credit.name}</span></div>)}
+            {w.credits.map((credit) => (
+              <div class="ficha__row">
+                <span class="ficha__key">{credit.role}</span>
+                <span class="ficha__val">
+                  {director && credit.name === director.data.name ? <a href={DIRECTOR_PATH}>{credit.name}</a> : credit.name}
+                </span>
+              </div>
+            ))}
           </div>
         )}
-
-        {work.data.technical.length > 0 && (
-          <div class="ficha">
-            <p class="ficha__title">Ficha técnica resumida</p>
-            {work.data.technical.map((item) => <div class="ficha__row"><span class="ficha__key">{item.label}</span><span class="ficha__val">{item.value}</span></div>)}
-          </div>
-        )}
-
-        {work.data.support.length > 0 && (
-          <div class="ficha">
-            <p class="ficha__title">Apoyos y residencias</p>
-            <div class="ficha__list">{work.data.support.map((item) => <p>{item}</p>)}</div>
-          </div>
-        )}
-
-        {work.data.dossierUrl && <a href={work.data.dossierUrl} class="btn btn--outline work-dossier">Descargar dossier PDF</a>}
-      </aside>
-    </div>
+        <div>
+          {w.technical.length > 0 && (
+            <details class="ficha ficha--details" open>
+              <summary class="ficha__title">Ficha técnica resumida</summary>
+              {w.technical.map((item) => <div class="ficha__row"><span class="ficha__key">{item.label}</span><span class="ficha__val">{item.value}</span></div>)}
+            </details>
+          )}
+          {w.support.length > 0 && (
+            <div class="ficha">
+              <p class="ficha__title">Apoyos y residencias</p>
+              <div class="ficha__list">{w.support.map((item) => <p>{item}</p>)}</div>
+            </div>
+          )}
+          {w.dossierUrl && <a href={w.dossierUrl} class="btn btn--outline work-dossier">Descargar dossier PDF</a>}
+        </div>
+      </div>
+    </section>
 
     {events.length > 0 && (
       <section class="section--dark">
@@ -170,15 +152,15 @@ const youtubeEmbedUrl = youtubeVideoId
           {upcoming.length > 0 && (
             <div>
               <SectionHeader label="Próximas" title="Funciones programadas" />
-              <div class="agenda-list" role="list" aria-label={`Próximas funciones de ${work.data.title}`}>
+              <div class="agenda-list" role="list" aria-label={`Próximas funciones de ${w.title}`}>
                 {upcoming.map((item) => <AgendaItem item={item} />)}
               </div>
             </div>
           )}
           {past.length > 0 && (
             <div class:list={{ 'work-agenda__past': upcoming.length > 0 }}>
-              <SectionHeader label="Historial" title="Funciones realizadas" />
-              <div class="agenda-list" role="list" aria-label={`Historial de ${work.data.title}`}>
+              <SectionHeader label="Historial" title={`${past.length} ${past.length === 1 ? 'función realizada' : 'funciones realizadas'}`} />
+              <div class="agenda-list" role="list" aria-label={`Historial de ${w.title}`}>
                 {past.map((item) => <AgendaItem item={item} />)}
               </div>
             </div>
@@ -187,6 +169,13 @@ const youtubeEmbedUrl = youtubeVideoId
       </section>
     )}
 
-    <ContactStrip title="¿Quieres programar esta obra?" text="Escríbenos para fichas técnicas, material gráfico y disponibilidad." href="/contacto/" label="Hablar con la compañía →" />
+    <ContactStrip
+      title="¿Quieres programar esta obra?"
+      text="Escríbenos para fichas técnicas, material gráfico y disponibilidad."
+      href="/contacto/"
+      label="Hablar con la compañía →"
+      secondaryHref={w.dossierUrl}
+      secondaryLabel="Descargar dossier"
+    />
   </main>
 </BaseLayout>

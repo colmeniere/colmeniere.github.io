@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { DIRECTOR_PATH, getDirector, workSlug } from '../utils/direccion';
+
+const { work, reverse = false } = Astro.props as { work: CollectionEntry<'works'>; reverse?: boolean };
+const director = await getDirector();
+const href = `/obras/${workSlug(work.id)}/`;
+const creatorIsDirector = director && work.data.creator === director.data.name;
+const facts = [work.data.duration, work.data.performers, work.data.format].filter(Boolean);
+---
+
+<section class:list={['feature', { 'feature--reverse': reverse }]} aria-label={`Obra destacada: ${work.data.title}`}>
+  <a href={href} class="feature__media" tabindex="-1" aria-hidden="true">
+    <img src={work.data.headerImage} alt="" loading="lazy" />
+  </a>
+  <div class="feature__text reveal">
+    <p class="feature__eyebrow">
+      <span class="feature__status">{work.data.statusLabel}</span> · {work.data.year}
+    </p>
+    <h2 class="feature__title"><a href={href}>{work.data.title}</a></h2>
+    {work.data.creator && (
+      <p class="feature__creator">
+        Una creación de {creatorIsDirector ? <a href={DIRECTOR_PATH}>{work.data.creator}</a> : work.data.creator}
+      </p>
+    )}
+    <p class="feature__desc">{work.data.cardDescription}</p>
+    <ul class="feature__facts" role="list">
+      {facts.map((fact) => <li>{fact}</li>)}
+    </ul>
+    <div class="feature__actions">
+      <a href={href} class="btn btn--primary">Descubrir la obra</a>
+      {work.data.video && <a href={`${href}#teaser`} class="btn btn--outline">Ver teaser</a>}
+    </div>
+  </div>
+</section>

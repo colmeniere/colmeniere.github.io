@@ -3,6 +3,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactStrip from '../../components/ContactStrip.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import { site } from '../../data/site';
+import { getCollection } from 'astro:content';
+import { DIRECTOR_PATH, getDirector } from '../../utils/direccion';
+
+const director = await getDirector();
+const works = await getCollection('works');
+
+// Equipo: se construye a partir de la ficha artística de cada obra.
+const team = new Map<string, Set<string>>();
+for (const work of works) {
+  for (const credit of work.data.credits) {
+    if (director && credit.name === director.data.name) continue;
+    if (!team.has(credit.role)) team.set(credit.role, new Set());
+    team.get(credit.role)!.add(credit.name);
+  }
+}
 ---
 
 <BaseLayout title={`Compañía — ${site.name}`} description={site.description}>
@@ -16,49 +31,62 @@ import { site } from '../../data/site';
     <div class="section">
       <div class="company-brief">
         <div class="company-brief__img reveal">
-          <img src={site.company.portrait} alt="Coreografa" loading="lazy" />
+          <img src="/assets/images/logo.jpg" alt="Logo de La Colmena CIA" loading="lazy" />
         </div>
         <div class="company-brief__text reveal">
-          <span class="section__label">{site.company.portraitCredit}</span>
-          <h2>{site.company.bioTitle}</h2>
+          <span class="section__label">{site.home.companyTitle}</span>
           <div class="separator"></div>
-          <p>{site.company.bioLead}</p>
-          {site.company.bioParagraphs.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-      </div>
-
-      <div style="margin-top:4rem;">
-        <SectionHeader label="Recorrido" title="Línea de tiempo" />
-        <ol class="timeline" aria-label="Historia de la compañía">
-          {site.company.timeline.map((item) => (
-            <li class="timeline__item">
-              <time class="timeline__year" datetime={item.year}>{item.year}</time>
-              <span class="timeline__marker" aria-hidden="true"></span>
-              <p class="timeline__text">{item.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div style="margin-top:4rem;">
-        <SectionHeader label="Equipo" title="Colaboraciones habituales" />
-        <div class="press-grid">
-          {site.company.team.map((item) => (
-            <div class="press-card">
-              <p class="press-card__source">{item.role}</p>
-              <p class="press-card__text">{item.detail}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div style="margin-top:4rem;">
-        <SectionHeader label="Campos" title="Áreas de trabajo" />
-        <div class="tag-cloud">
-          {site.company.collaborators.map((item) => <span class="tag">{item}</span>)}
+          {site.home.companyParagraphs.map((paragraph) => <p>{paragraph}</p>)}
         </div>
       </div>
     </div>
+
+    {director && (
+      <section class="section section--tight" aria-labelledby="direccion-title">
+        <a href={DIRECTOR_PATH} class="director-card reveal">
+          <img src={director.data.portrait.src} alt={director.data.portrait.alt} loading="lazy" />
+          <div>
+            <span class="section__label">Dirección artística</span>
+            <h2 id="direccion-title" class="director-card__name">{director.data.name}</h2>
+            <p>{director.data.shortBio}</p>
+            <span class="section__link">Ver su página →</span>
+          </div>
+        </a>
+      </section>
+    )}
+
+    {site.company.statement && (
+      <section class="statement statement--dark" aria-label="Manifiesto">
+        <blockquote class="statement__text reveal">«{site.company.statement}»</blockquote>
+      </section>
+    )}
+
+    <section class="section" aria-labelledby="recorrido-title">
+      <SectionHeader label="Recorrido" title="Línea de tiempo" id="recorrido-title" />
+      <ol class="timeline" aria-label="Historia de la compañía">
+        {site.company.timeline.map((item) => (
+          <li class="timeline__item">
+            <time class="timeline__year" datetime={item.year}>{item.year}</time>
+            <span class="timeline__marker" aria-hidden="true"></span>
+            <p class="timeline__text">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {team.size > 0 && (
+      <section class="section section--tight" aria-labelledby="equipo-title">
+        <SectionHeader label="Equipo" title="Quiénes hacen La Colmena" id="equipo-title" />
+        <div class="press-grid">
+          {[...team].map(([role, names]) => (
+            <div class="press-card">
+              <p class="press-card__source">{role}</p>
+              <p class="press-card__text">{[...names].join(', ')}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
 
     <ContactStrip title="¿Quieres colaborar con la compañía?" text="Si tienes una propuesta artística, pedagógica o de mediación, escríbenos." href="/contacto/" label="Proponer colaboración →" />
   </main>
