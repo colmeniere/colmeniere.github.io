@@ -14,15 +14,19 @@ import { site } from '../../data/site';
     </section>
 
     <div class="section">
-      <SectionHeader label="Crítica" title="Press quotes" />
-      <div class="press-grid" style="margin-bottom:4rem;">
-        {site.press.quotes.map((quote) => (
-          <div class="press-card">
-            <p class="press-card__source">{quote.source}</p>
-            <p class="press-card__text">{quote.text}</p>
+      {site.press.quotes.length > 0 && (
+        <>
+          <SectionHeader label="Crítica" title="Press quotes" />
+          <div class="press-grid" style="margin-bottom:4rem;">
+            {site.press.quotes.map((quote) => (
+              <div class="press-card">
+                <p class="press-card__source">{quote.source}</p>
+                <p class="press-card__text">{quote.text}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
 
       <SectionHeader label="Descargas" title="Material profesional" />
       <div class="downloads-grid" id="dossier">

@@ -6,7 +6,7 @@ Esta guía explica cómo actualizar la web sin necesidad de saber programar. La 
 - `src/content/works/`: obras, funciones de la agenda, fotos y dosieres.
 
 > [!IMPORTANT]
-> No edites `dist/`, `node_modules/`, el `index.html` de la carpeta principal ni las carpetas `css/` y `js/`. La web actual se genera desde `src/` y `public/`.
+> No edites `dist/` ni `node_modules/`. La web se genera desde `src/` y `public/`.
 
 ## La forma más sencilla: editar desde GitHub
 
