@@ -196,7 +196,7 @@ headerImage: "/assets/images/escaparate/header.jpg"
 La página Galería recoge automáticamente todas las imágenes guardadas dentro de las subcarpetas de `public/assets/images/`. No hace falta añadirlas una segunda vez.
 
 > [!TIP]
-> Antes de subir fotografías, redúcelas a un tamaño razonable para que la web cargue rápido. Como referencia práctica, intenta que cada JPG o WebP pese menos de 1 MB.
+> Puedes subir las fotos tal como salen de la cámara: al publicar, la web las reduce sola (máximo 2400 px de lado) para que carguen rápido. Aun así, conviene que cada foto pese menos de 25 MB, que es el límite de subida de GitHub. Si quieres que el repositorio no crezca demasiado, puedes reducirlas antes de subirlas.
 
 ## Cambiar un dosier PDF
 
