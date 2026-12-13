@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 
-export const DIRECTOR_PATH = '/laura-lopez-barrera/';
+export const DIRECTOR_PATH = '/laura-barrera/';
 
 export async function getDirector() {
   const [director] = await getCollection('direccion');

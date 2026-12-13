@@ -1,5 +1,5 @@
 ---
-# Página de Laura Barrera: /laura-lopez-barrera/
+# Página de Laura Barrera: /laura-barrera/
 # Cambia los textos entre comillas. Si una sección no tiene contenido, borra sus líneas
 # o déjala comentada con # y no aparecerá en la web.
 

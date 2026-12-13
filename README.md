@@ -29,7 +29,7 @@ Si la web está conectada a un servicio de publicación automática, el cambio a
 | Nombre, descripción general o menú | `src/data/site.ts` |
 | Correo, ciudad o Instagram | `src/data/site.ts` |
 | Portada | `src/data/site.ts`, apartado `home` |
-| Página de Laura (biografía, trayectoria, fotos, vídeo) | `src/content/direccion/laura-lopez-barrera.md` |
+| Página de Laura (biografía, trayectoria, fotos, vídeo) | `src/content/direccion/laura-barrera.md` |
 | Vídeo y foto de fondo de la portada | `src/data/site.ts`, apartado `home` (`heroVideo`, `heroImage`) |
 | Textos y línea de tiempo de la compañía | `src/data/site.ts`, apartado `company` |
 | Equipo de la compañía | Se crea solo con la ficha artística (`credits`) de cada obra |
@@ -91,7 +91,7 @@ En `socialLinks`, modifica el enlace completo que aparece en `href`. Para activa
 
 ## Editar la página de Laura
 
-Todo lo de su página está en `src/content/direccion/laura-lopez-barrera.md`:
+Todo lo de su página está en `src/content/direccion/laura-barrera.md`:
 
 - Arriba, entre las dos líneas `---`, están los datos: cargo, retrato, frase destacada, biografía corta, datos rápidos, trayectoria, fotos, vídeo, citas y descargas. Cada apartado tiene un comentario (líneas que empiezan por `#`) que explica para qué sirve.
 - Debajo de la segunda línea `---` va la biografía larga, como texto normal. Deja una línea en blanco entre párrafos.
@@ -278,7 +278,7 @@ Cada archivo en español tiene su pareja en inglés:
 | --- | --- |
 | `src/data/site.ts` | `src/data/site.en.ts` (misma estructura) |
 | `src/content/works/escaparate.md` | `src/content/works-en/escaparate.md` |
-| `src/content/direccion/laura-lopez-barrera.md` | `src/content/direccion-en/laura-lopez-barrera.md` |
+| `src/content/direccion/laura-barrera.md` | `src/content/direccion-en/laura-barrera.md` |
 | Botones y títulos fijos (“Ver obras”, “Próximas funciones”…) | `src/i18n/ui.ts`: cada línea lleva el texto `es` y el `en` juntos |
 
 Reglas sencillas:
@@ -292,7 +292,7 @@ Reglas sencillas:
 - **Menú:** el menú inglés está en `navLinks` de `site.en.ts`. Si muestras u ocultas una página en español, haz lo mismo allí.
 - Las líneas con `REVISAR` marcan traducciones que conviene que alguien de la compañía revise.
 
-Las direcciones en inglés son: `/en/`, `/en/works/`, `/en/laura-lopez-barrera/`, `/en/agenda/`, `/en/company/`, `/en/contact/` (y, si se activan, `/en/gallery/`, `/en/press/`, `/en/workshops/`). Las páginas en sí están en `src/views/` y las comparten los dos idiomas.
+Las direcciones en inglés son: `/en/`, `/en/works/`, `/en/laura-barrera/`, `/en/agenda/`, `/en/company/`, `/en/contact/` (y, si se activan, `/en/gallery/`, `/en/press/`, `/en/workshops/`). Las páginas en sí están en `src/views/` y las comparten los dos idiomas.
 
 ## Errores habituales
 

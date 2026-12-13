@@ -76,7 +76,7 @@ const worksEn = defineCollection({
 
 const image = z.object({ src: z.string(), alt: z.string() });
 
-// Página de la directora: src/content/direccion/laura-lopez-barrera.md
+// Página de la directora: src/content/direccion/laura-barrera.md
 const direccionSchema = z.object({
     name: z.string(),
     role: z.string(),
@@ -96,7 +96,7 @@ const direccionSchema = z.object({
 
 const direccion = defineCollection({ type: 'content', schema: direccionSchema });
 
-// Versión en inglés: src/content/direccion-en/laura-lopez-barrera.md (también todo opcional).
+// Versión en inglés: src/content/direccion-en/laura-barrera.md (también todo opcional).
 const direccionEn = defineCollection({
   type: 'content',
   schema: z.object({

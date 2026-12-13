@@ -7,7 +7,7 @@ export const site = {
     'La Colmena CIA es una compañía de danza con un lenguaje artístico propio, en gira por festivales y teatros nacionales e internacionales.',
   navLinks: [
     { href: '/obras/', label: 'Obras' },
-    { href: '/laura-lopez-barrera/', label: 'Laura Barrera' },
+    { href: '/laura-barrera/', label: 'Laura Barrera' },
     { href: '/agenda/', label: 'Agenda' },
     { href: '/compania/', label: 'Compañía' },
     // { href: '/galeria/', label: 'Galería' },

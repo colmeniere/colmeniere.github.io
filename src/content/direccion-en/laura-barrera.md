@@ -1,5 +1,5 @@
 ---
-# Versión en INGLÉS de src/content/direccion/laura-lopez-barrera.md
+# Versión en INGLÉS de src/content/direccion/laura-barrera.md
 # Solo hace falta escribir aquí los textos traducidos. Lo que no esté en este archivo
 # se muestra tal cual está en el archivo español (retrato, fotos, vídeo, Instagram...).
 # Las líneas con "REVISAR" son traducciones que conviene que revise alguien de la compañía.
