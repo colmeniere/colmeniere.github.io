@@ -1,40 +1,6 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContactStrip from '../../components/ContactStrip.astro';
-import FeaturedWork from '../../components/FeaturedWork.astro';
-import { site } from '../../data/site';
-import { getCollection } from 'astro:content';
-
-const works = (await getCollection('works')).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
-
-const groups = [
-  { id: 'gira', label: 'En gira', works: works.filter((work) => work.data.status === 'gira') },
-  { id: 'creacion', label: 'En creación', works: works.filter((work) => work.data.status === 'creacion') },
-  { id: 'archivo', label: 'Archivo', works: works.filter((work) => work.data.status === 'archivo') },
-].filter((group) => group.works.length > 0);
-let index = 0;
+// El contenido de esta página está en src/views/Works.astro (compartido por español e inglés).
+import Page from '../../views/Works.astro';
 ---
 
-<BaseLayout title={`Obras — ${site.name}`} description="Repertorio de La Colmena CIA: obras en gira, en creación y archivo.">
-  <main>
-    <section class="page-hero">
-      <p class="page-hero__label">Repertorio</p>
-      <h1 class="page-hero__title">Obras</h1>
-      <p class="page-hero__sub">Piezas de danza creadas desde la investigación corporal, disponibles para teatros y festivales.</p>
-      {groups.length > 1 && (
-        <div class="filter-bar" role="navigation" aria-label="Ir a sección">
-          {groups.map((group) => <a class="filter-btn" href={`#${group.id}`}>{group.label}</a>)}
-        </div>
-      )}
-    </section>
-
-    {groups.map((group) => (
-      <section id={group.id} aria-label={group.label}>
-        {groups.length > 1 && <p class="works-group__label">{group.label}</p>}
-        {group.works.map((work) => <FeaturedWork work={work} reverse={index++ % 2 === 1} />)}
-      </section>
-    ))}
-
-    <ContactStrip title="¿Quieres programar alguna obra?" text="Contacta para consultar disponibilidad, fichas técnicas y condiciones." href="/contacto/" label="Solicitar información →" />
-  </main>
-</BaseLayout>
+<Page />

@@ -1,3 +1,5 @@
+// Textos en ESPAÑOL. La versión en inglés está en src/data/site.en.ts, con la misma estructura:
+// si cambias algo aquí, cambia también su traducción allí.
 export const site = {
   name: 'La Colmena CIA',
   title: 'La Colmena CIA — compañía de danza',
@@ -48,6 +50,8 @@ export const site = {
     quote: '',
     quoteSource: '',
     companyTitle: 'Un lenguaje construido desde adentro',
+    // Título grande de la portada, en tres líneas (la segunda va en cursiva).
+    companyHeading: ['Un lenguaje', 'construido', 'desde adentro'],
     companyParagraphs: [
       'La Colmena CIA nace de la necesidad de crear un espacio escénico donde lo colectivo y lo individual coexisten en tensión creativa. La compañía trabaja desde la investigación corporal, el análisis del movimiento y la colaboración interdisciplinar.',
       'Con sede en Sevilla, La Colmena lleva sus obras a festivales y teatros nacionales e internacionales, construyendo un repertorio que crece desde la pregunta más que desde la respuesta.',
@@ -140,3 +144,4 @@ export const site = {
 } as const;
 
 export type NavLink = (typeof site.navLinks)[number];
+export type SiteText = typeof site;

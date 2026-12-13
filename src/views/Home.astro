@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AgendaItem from '../components/AgendaItem.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import { getAgendaEntries, sortPast, sortUpcoming } from '../utils/agenda';
+import { youtubeBackgroundUrl } from '../utils/youtube';
+import { getLocalizedDirector, getSite, getWorks, langFromPath, pageUrl, useUi } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const site = getSite(lang);
+const t = useUi(lang);
+const works = await getWorks(lang);
+const featuredWorks = works.filter((work) => work.data.featured).slice(0, 2);
+const agendaEntries = getAgendaEntries(works);
+const upcomingAgenda = sortUpcoming(agendaEntries).slice(0, 4);
+const pastAgenda = sortPast(agendaEntries).slice(0, 4);
+const showUpcoming = upcomingAgenda.length > 0;
+const director = await getLocalizedDirector(lang);
+const directorUrl = pageUrl('director', lang);
+const heroVideoUrl = site.home.heroVideo ? youtubeBackgroundUrl(site.home.heroVideo, site.home.heroVideoStart) : null;
+const dossierUrl = featuredWorks[0]?.data.dossierUrl;
+const [headingA, headingB, headingC] = site.home.companyHeading;
+---
+
+<BaseLayout title={site.title} description={site.description} image={site.home.heroImage}>
+  <main>
+    <section class="hero hero--media" aria-label={t.heroLabel}>
+      <div class="hero__media" aria-hidden="true">
+        <img class="hero__poster" src={site.home.heroImage} alt="" fetchpriority="high" />
+        {heroVideoUrl && <div class="hero__video" data-video-src={heroVideoUrl} data-video-title={t.backgroundVideo}></div>}
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow">{site.home.eyebrow}</p>
+        <h1 class="hero__title">
+          {site.home.title[0]} <em>{site.home.title[1]}</em><br />
+          {site.home.title[2]}
+        </h1>
+        <p class="hero__tagline">{site.home.tagline}</p>
+        <div class="hero__actions">
+          <a href={pageUrl('works', lang)} class="btn btn--primary">{t.viewWorks}</a>
+          <a href={directorUrl} class="btn btn--outline">{t.meetLaura}</a>
+        </div>
+      </div>
+      <a href="#destacada" class="hero__scroll" aria-label={t.scrollToFeatured}><span></span></a>
+    </section>
+
+    <div id="destacada">
+      {featuredWorks.map((work, index) => <FeaturedWork work={work} reverse={index % 2 === 1} />)}
+    </div>
+
+    {director && (
+      <section class="director-block" aria-labelledby="direccion-title">
+        <div class="director-block__inner">
+          <a href={directorUrl} class="director-block__portrait reveal">
+            <img src={director.data.portrait.src} alt={director.data.portrait.alt} loading="lazy" />
+          </a>
+          <div class="director-block__text reveal">
+            <span class="section__label">{t.artisticDirection}</span>
+            <h2 id="direccion-title" class="director-block__name">
+              {director.data.name}
+            </h2>
+            <p class="director-block__role">{director.data.role}</p>
+            {director.data.statement && <blockquote class="director-block__quote">«{director.data.statement}»</blockquote>}
+            <p class="director-block__bio">{director.data.shortBio}</p>
+            <a href={directorUrl} class="btn btn--dark">{t.meetLaura} →</a>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {site.home.photoStrip.length > 0 && (
+      <section class="photo-strip" aria-label={t.companyImages} data-lightbox>
+        {site.home.photoStrip.map((photo) => <img src={photo.src} alt={photo.alt} loading="lazy" />)}
+      </section>
+    )}
+
+    <section class="section--dark" aria-labelledby="agenda-title">
+      <div class="section">
+        <SectionHeader
+          label={showUpcoming ? t.tour : t.tourHistory}
+          title={showUpcoming ? t.upcomingShows : t.latestShows}
+          id="agenda-title"
+          linkHref={pageUrl('agenda', lang)}
+          linkText={t.fullAgenda}
+        />
+        <div class="agenda-list" role="list" aria-label={showUpcoming ? t.upcomingShows : t.latestShows}>
+          {(showUpcoming ? upcomingAgenda : pastAgenda).map((item) => <AgendaItem item={item} />)}
+          {upcomingAgenda.length === 0 && pastAgenda.length === 0 && <p class="agenda-empty">{t.noShows}</p>}
+        </div>
+      </div>
+    </section>
+
+    {site.home.quote && (
+      <div class="press-quote reveal" aria-label={t.featuredQuote}>
+        <blockquote class="press-quote__text">{site.home.quote}</blockquote>
+        <cite class="press-quote__source">{site.home.quoteSource}</cite>
+      </div>
+    )}
+
+    <section aria-labelledby="cia-title">
+      <div class="section">
+        <div class="company-brief">
+          <div class="company-brief__img reveal">
+            <img src="/assets/images/logo.jpg" alt="La Colmena CIA" loading="lazy" />
+          </div>
+          <div class="company-brief__text reveal">
+            <div>
+              <span class="section__label">{t.theCompany}</span>
+            </div>
+            <h2 id="cia-title">{headingA}<br /><em>{headingB}</em><br />{headingC}</h2>
+            <div class="separator"></div>
+            {site.home.companyParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+            <a href={pageUrl('company', lang)} class="section__link">{t.aboutCompany}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ContactStrip
+      title={t.bookTitle}
+      text={t.bookText}
+      href={pageUrl('contact', lang)}
+      label={t.requestInfo}
+      secondaryHref={dossierUrl}
+      secondaryLabel={t.downloadDossier}
+    />
+  </main>
+</BaseLayout>

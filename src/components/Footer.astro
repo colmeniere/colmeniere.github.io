@@ -1,33 +1,37 @@
 ---
-import { site } from '../data/site';
+import { getSite, langFromPath, pageUrl, useUi } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const site = getSite(lang);
+const t = useUi(lang);
+const contact = pageUrl('contact', lang);
 ---
 
-<footer class="footer" aria-label="Pie de página">
+<footer class="footer" aria-label={t.footer}>
   <div class="footer__grid">
     <div class="footer__brand">
       <img src="/assets/images/logo.jpg" alt="Logo La Colmena CIA" />
-      <p>Compañía de danza con sede en Sevilla.</p>
-      <p>Dirección artística: <a href="/laura-lopez-barrera/">Laura López Barrera</a></p>
+      <p>{t.footerTagline}</p>
+      <p>{t.footerDirection}: <a href={pageUrl('director', lang)}>Laura López Barrera</a></p>
     </div>
-    <nav class="footer__col" aria-label="Secciones">
-      <h4>Secciones</h4>
+    <nav class="footer__col" aria-label={t.footerSections}>
+      <h4>{t.footerSections}</h4>
       <ul role="list">
-        {site.navLinks.filter((link) => !link.cta).map((link) => (
+        {site.navLinks.filter((link) => !('cta' in link && link.cta)).map((link) => (
           <li><a href={link.href}>{link.label}</a></li>
         ))}
       </ul>
     </nav>
-    <nav class="footer__col" aria-label="Profesionales">
-      <h4>Profesionales</h4>
+    <nav class="footer__col" aria-label={t.footerProfessionals}>
+      <h4>{t.footerProfessionals}</h4>
       <ul role="list">
-        <!-- <li><a href="/prensa/">Prensa</a></li>
-        <li><a href="/prensa/#dossier">Dossier</a></li>
-        <li><a href="/prensa/#fichas">Fichas técnicas</a></li> -->
-        <li><a href="/contacto/">Contratación</a></li>
+        {/* Para mostrar Prensa aquí, quita las marcas de comentario de esta línea:
+        <li><a href={pageUrl('press', lang)}>{t.press}</a></li> */}
+        <li><a href={contact}>{t.footerBooking}</a></li>
       </ul>
     </nav>
-    <nav class="footer__col" aria-label="Síguenos">
-      <h4>Síguenos</h4>
+    <nav class="footer__col" aria-label={t.footerFollow}>
+      <h4>{t.footerFollow}</h4>
       <ul role="list">
         {site.socialLinks.map((link) => (
           <li>
@@ -38,12 +42,12 @@ import { site } from '../data/site';
     </nav>
   </div>
   <div class="footer__bottom">
-    <p class="footer__copy">© 2026 La Colmena CIA. Todos los derechos reservados.</p>
-    <div class="footer__social" aria-label="Redes sociales">
+    <p class="footer__copy">© 2026 La Colmena CIA. {t.footerRights}</p>
+    <div class="footer__social">
       {site.socialLinks.slice(0, 2).map((link) => (
         <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
       ))}
-      <a href="/contacto/">Contacto</a>
+      <a href={contact}>{t.footerContact}</a>
     </div>
   </div>
 </footer>

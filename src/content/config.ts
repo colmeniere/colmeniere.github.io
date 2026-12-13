@@ -11,9 +11,7 @@ const agendaEvent = z.object({
   title: z.string().optional(),
 });
 
-const works = defineCollection({
-  type: 'content',
-  schema: z.object({
+const workSchema = z.object({
     title: z.string(),
     headerImage: z.string(),
     year: z.number(),
@@ -43,15 +41,43 @@ const works = defineCollection({
     // Nombre de quien firma la obra. Si coincide con la directora, enlaza a su página.
     creator: z.string().optional(),
     agenda: z.array(agendaEvent).default([]),
-  }),
+});
+
+const works = defineCollection({ type: 'content', schema: workSchema });
+
+// Versión en inglés de cada obra: src/content/works-en/<mismo-nombre>.md
+// Todo es opcional: lo que no esté en el archivo inglés se toma del español.
+// La agenda no se traduce aquí: las fechas se escriben una sola vez, en el archivo español.
+const translatedImage = z.object({ src: z.string(), alt: z.string() });
+const worksEn = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    statusLabel: z.string(),
+    duration: z.string(),
+    format: z.string(),
+    performers: z.string(),
+    language: z.string(),
+    cardMeta: z.string(),
+    cardDescription: z.string(),
+    synopsis: z.string(),
+    availability: z.string(),
+    credits: z.array(z.object({ role: z.string(), name: z.string() })),
+    technical: z.array(labelledValue),
+    support: z.array(z.string()),
+    videoLabel: z.string(),
+    // Solo el texto alternativo; la foto se busca por su "src" en el archivo español.
+    gallery: z.array(translatedImage),
+    galleryCredit: z.string(),
+    pressQuotes: z.array(z.object({ source: z.string(), text: z.string() })),
+    dossierUrl: z.string(),
+  }).partial(),
 });
 
 const image = z.object({ src: z.string(), alt: z.string() });
 
 // Página de la directora: src/content/direccion/laura-lopez-barrera.md
-const direccion = defineCollection({
-  type: 'content',
-  schema: z.object({
+const direccionSchema = z.object({
     name: z.string(),
     role: z.string(),
     portrait: image,
@@ -66,7 +92,27 @@ const direccion = defineCollection({
     quotes: z.array(z.object({ source: z.string(), text: z.string() })).default([]),
     downloads: z.array(z.object({ name: z.string(), detail: z.string(), url: z.string() })).default([]),
     instagram: z.string().url().optional(),
-  }),
 });
 
-export const collections = { works, direccion };
+const direccion = defineCollection({ type: 'content', schema: direccionSchema });
+
+// Versión en inglés: src/content/direccion-en/laura-lopez-barrera.md (también todo opcional).
+const direccionEn = defineCollection({
+  type: 'content',
+  schema: z.object({
+    role: z.string(),
+    portraitAlt: z.string(),
+    portraitCredit: z.string(),
+    statement: z.string(),
+    shortBio: z.string(),
+    facts: z.array(labelledValue),
+    timeline: z.array(z.object({ year: z.string(), text: z.string() })),
+    gallery: z.array(translatedImage),
+    galleryCredit: z.string(),
+    videoLabel: z.string(),
+    quotes: z.array(z.object({ source: z.string(), text: z.string() })),
+    downloads: z.array(z.object({ name: z.string(), detail: z.string(), url: z.string() })),
+  }).partial(),
+});
+
+export const collections = { works, direccion, 'works-en': worksEn, 'direccion-en': direccionEn };

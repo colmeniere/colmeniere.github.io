@@ -1,7 +1,13 @@
 ---
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
-import { site } from '../data/site';
+import { getSite, langFromPath, translatePath, useUi, LANGS } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const site = getSite(lang);
+const t = useUi(lang);
+const siteUrl = Astro.site ?? 'https://lacolmenacia.com';
+const alternates = LANGS.map((code) => ({ code, href: new URL(translatePath(Astro.url.pathname, code), siteUrl).toString() }));
 
 const {
   title = site.title,
@@ -11,7 +17,7 @@ const {
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,6 +26,9 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.code} href={alt.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
     <link rel="icon" href="/assets/images/logo.jpg" type="image/jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
@@ -31,8 +40,8 @@ const {
     <slot />
     <Footer />
 
-    <div class="lightbox" role="dialog" aria-label="Imagen ampliada" aria-modal="true">
-      <button class="lightbox__close" aria-label="Cerrar imagen">×</button>
+    <div class="lightbox" role="dialog" aria-label={t.enlargedImage} aria-modal="true">
+      <button class="lightbox__close" aria-label={t.closeImage}>×</button>
       <img src="" alt="" />
     </div>
 
@@ -118,7 +127,7 @@ const {
       if (heroVideo && wantsMotion && window.matchMedia('(min-width: 768px)').matches) {
         const iframe = document.createElement('iframe');
         iframe.src = heroVideo.dataset.videoSrc;
-        iframe.title = 'Vídeo de fondo';
+        iframe.title = heroVideo.dataset.videoTitle || '';
         iframe.allow = 'autoplay; encrypted-media';
         iframe.tabIndex = -1;
         iframe.setAttribute('aria-hidden', 'true');

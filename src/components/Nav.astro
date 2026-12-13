@@ -1,37 +1,62 @@
 ---
-import { site } from '../data/site';
+import { getSite, langFromPath, pageUrl, translatePath, useUi, LANGS } from '../i18n';
 
 const pathname = Astro.url.pathname;
+const lang = langFromPath(pathname);
+const site = getSite(lang);
+const t = useUi(lang);
+const home = pageUrl('home', lang);
 
 const isActive = (href: string) => {
-  if (href === '/') {
-    return pathname === '/';
-  }
-
+  if (href === home) return pathname === home;
   return pathname === href || pathname.startsWith(href);
 };
+
+const switcher = LANGS.map((code) => ({
+  code,
+  href: translatePath(pathname, code),
+  current: code === lang,
+  name: code === 'es' ? 'Español' : 'English',
+}));
 ---
 
 <header>
-  <nav class="nav" aria-label="Navegación principal">
-    <a href="/" class="nav__logo" aria-label={`${site.name} - Inicio`}>
+  <nav class="nav" aria-label={t.mainNav}>
+    <a href={home} class="nav__logo" aria-label={`${site.name} - ${t.home}`}>
       <img src="/assets/images/logo.jpg" alt="Logo La Colmena CIA" />
       <span class="nav__logo-text">La <span>Colmena</span></span>
     </a>
-    <ul class="nav__links" role="list">
-      {site.navLinks.map((link) => (
-        <li>
-          <a href={link.href} class:list={{ nav__cta: Boolean(link.cta), active: isActive(link.href) }}>
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-    <button class="nav__burger" aria-label="Abrir menú" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav__right">
+      <ul class="nav__links" role="list">
+        {site.navLinks.map((link) => (
+          <li>
+            <a href={link.href} class:list={{ nav__cta: Boolean('cta' in link && link.cta), active: isActive(link.href) }}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="lang-switch" role="group" aria-label={t.language}>
+        {switcher.map((item, index) => (
+          <>
+            {index > 0 && <span class="lang-switch__sep" aria-hidden="true">|</span>}
+            <a
+              href={item.href}
+              hreflang={item.code}
+              lang={item.code}
+              class:list={['lang-switch__link', { 'is-current': item.current }]}
+              aria-current={item.current ? 'true' : undefined}
+              aria-label={item.name}
+            >{item.code}</a>
+          </>
+        ))}
+      </div>
+      <button class="nav__burger" aria-label={t.openMenu} aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
-  <nav class="nav__mobile" aria-label="Menú móvil">
+  <nav class="nav__mobile" aria-label={t.mobileNav}>
     {site.navLinks.map((link) => (
       <a href={link.href}>{link.label}</a>
     ))}

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import { getSite, getWorks, langFromPath, pageUrl, useUi } from '../i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const site = getSite(lang);
+const t = useUi(lang);
+const works = await getWorks(lang);
+
+const groups = [
+  { id: 'gira', label: t.statusGira, works: works.filter((work) => work.data.status === 'gira') },
+  { id: 'creacion', label: t.statusCreacion, works: works.filter((work) => work.data.status === 'creacion') },
+  { id: 'archivo', label: t.statusArchivo, works: works.filter((work) => work.data.status === 'archivo') },
+].filter((group) => group.works.length > 0);
+let index = 0;
+---
+
+<BaseLayout title={`${t.works} — ${site.name}`} description={t.worksDescription}>
+  <main>
+    <section class="page-hero">
+      <p class="page-hero__label">{t.repertoire}</p>
+      <h1 class="page-hero__title">{t.works}</h1>
+      <p class="page-hero__sub">{t.worksIntro}</p>
+      {groups.length > 1 && (
+        <div class="filter-bar" role="navigation" aria-label={t.goToSection}>
+          {groups.map((group) => <a class="filter-btn" href={`#${group.id}`}>{group.label}</a>)}
+        </div>
+      )}
+    </section>
+
+    {groups.map((group) => (
+      <section id={group.id} aria-label={group.label}>
+        {groups.length > 1 && <p class="works-group__label">{group.label}</p>}
+        {group.works.map((work) => <FeaturedWork work={work} reverse={index++ % 2 === 1} />)}
+      </section>
+    ))}
+
+    <ContactStrip title={t.bookAnyTitle} text={t.bookText} href={pageUrl('contact', lang)} label={t.requestInfo} />
+  </main>
+</BaseLayout>

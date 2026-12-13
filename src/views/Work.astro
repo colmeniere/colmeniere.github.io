@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import AgendaItem from '../components/AgendaItem.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { getAgendaEntries, sortPast, sortUpcoming } from '../utils/agenda';
+import { getDirector, workSlug } from '../utils/direccion';
+import { youtubeEmbedUrl } from '../utils/youtube';
+import { getSite, getWorks, langFromPath, pageUrl, useUi } from '../i18n';
+import { render } from 'astro:content';
+
+const { slug } = Astro.props as { slug: string };
+const lang = langFromPath(Astro.url.pathname);
+const site = getSite(lang);
+const t = useUi(lang);
+const work = (await getWorks(lang)).find((entry) => workSlug(entry.id) === slug)!;
+const w = work.data;
+const { Content } = await render(work.bodyEntry);
+const events = getAgendaEntries([work]);
+const upcoming = sortUpcoming(events);
+const past = sortPast(events);
+const director = await getDirector();
+const directorUrl = pageUrl('director', lang);
+const creatorIsDirector = director && w.creator === director.data.name;
+const videoUrl = w.video ? youtubeEmbedUrl(w.video.youtubeUrl) : null;
+
+const facts = [
+  { label: t.factYear, value: String(w.year) },
+  { label: t.factDuration, value: w.duration },
+  { label: t.factFormat, value: w.format },
+  { label: t.factPerformers, value: w.performers },
+  { label: t.factLanguage, value: w.language },
+  { label: t.factAvailability, value: w.availability },
+].filter((fact) => fact.value);
+---
+
+<BaseLayout title={`${w.title} — ${site.name}`} description={w.cardDescription} image={w.headerImage}>
+  <main>
+    <section class="work-hero2" aria-labelledby="work-title">
+      <img class="work-hero2__img" src={w.headerImage} alt="" fetchpriority="high" />
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="work-hero2__content">
+        <p class="page-hero__label"><a href={pageUrl('works', lang)}>{t.works}</a> / {w.statusLabel}</p>
+        <h1 id="work-title" class="work-hero2__title">{w.title}</h1>
+        {w.creator && (
+          <p class="work-hero2__creator">
+            {t.aWorkBy} {creatorIsDirector ? <a href={directorUrl}>{w.creator}</a> : w.creator}
+          </p>
+        )}
+        <div class="hero__actions">
+          {videoUrl && <a href="#teaser" class="btn btn--primary">{t.watchTeaser}</a>}
+          {w.dossierUrl && <a href={w.dossierUrl} class="btn btn--outline">{t.downloadDossier}</a>}
+        </div>
+      </div>
+    </section>
+
+    <dl class="facts-bar">
+      {facts.map((fact) => (
+        <div class="facts-bar__item">
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <section class="section work-intro" aria-label={t.aboutWork}>
+      <p class="work-intro__synopsis reveal">{w.synopsis}</p>
+      <div class="work-intro__text reveal"><Content /></div>
+    </section>
+
+    {w.video && videoUrl && (
+      <section class="work-teaser" id="teaser" aria-label={w.video.label}>
+        <div class="work-video">
+          <iframe
+            src={videoUrl}
+            title={w.video.label}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="work-caption">{w.video.label}</p>
+      </section>
+    )}
+
+    {w.gallery.length > 0 && (
+      <section class="section" aria-labelledby="gallery-title">
+        <SectionHeader label={t.gallery} title={t.images} id="gallery-title" />
+        <div class="mosaic" data-lightbox>
+          {w.gallery.map((image) => <img src={image.src} alt={image.alt} loading="lazy" />)}
+        </div>
+        {w.galleryCredit && <p class="work-caption">{w.galleryCredit}</p>}
+      </section>
+    )}
+
+    {w.pressQuotes.length > 0 && (
+      <section class="section section--tight" aria-labelledby="press-title">
+        <SectionHeader label={t.press} title={t.theySaid} id="press-title" />
+        <div class="press-grid">
+          {w.pressQuotes.map((quote) => (
+            <article class="press-card">
+              <p class="press-card__source">{quote.source}</p>
+              <p class="press-card__text">{quote.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="section section--tight" aria-labelledby="fichas-title">
+      <SectionHeader label={t.forProgrammers} title={t.sheets} id="fichas-title" />
+      <div class="fichas">
+        {w.credits.length > 0 && (
+          <div class="ficha">
+            <p class="ficha__title">{t.artisticSheet}</p>
+            {w.credits.map((credit) => (
+              <div class="ficha__row">
+                <span class="ficha__key">{credit.role}</span>
+                <span class="ficha__val">
+                  {director && credit.name === director.data.name ? <a href={directorUrl}>{credit.name}</a> : credit.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+        <div>
+          {w.technical.length > 0 && (
+            <details class="ficha ficha--details" open>
+              <summary class="ficha__title">{t.technicalSheet}</summary>
+              {w.technical.map((item) => <div class="ficha__row"><span class="ficha__key">{item.label}</span><span class="ficha__val">{item.value}</span></div>)}
+            </details>
+          )}
+          {w.support.length > 0 && (
+            <div class="ficha">
+              <p class="ficha__title">{t.support}</p>
+              <div class="ficha__list">{w.support.map((item) => <p>{item}</p>)}</div>
+            </div>
+          )}
+          {w.dossierUrl && <a href={w.dossierUrl} class="btn btn--outline work-dossier">{t.downloadDossierPdf}</a>}
+        </div>
+      </div>
+    </section>
+
+    {events.length > 0 && (
+      <section class="section--dark">
+        <div class="section work-agenda">
+          {upcoming.length > 0 && (
+            <div>
+              <SectionHeader label={t.upcoming} title={t.scheduledShows} />
+              <div class="agenda-list" role="list" aria-label={`${t.upcomingShowsOf} ${w.title}`}>
+                {upcoming.map((item) => <AgendaItem item={item} />)}
+              </div>
+            </div>
+          )}
+          {past.length > 0 && (
+            <div class:list={{ 'work-agenda__past': upcoming.length > 0 }}>
+              <SectionHeader label={t.history} title={`${past.length} ${past.length === 1 ? t.pastShowOne : t.pastShowMany}`} />
+              <div class="agenda-list" role="list" aria-label={`${t.historyOf} ${w.title}`}>
+                {past.map((item) => <AgendaItem item={item} />)}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <ContactStrip
+      title={t.bookThisTitle}
+      text={t.bookThisText}
+      href={pageUrl('contact', lang)}
+      label={t.talkToCompany}
+      secondaryHref={w.dossierUrl}
+      secondaryLabel={t.downloadDossier}
+    />
+  </main>
+</BaseLayout>
