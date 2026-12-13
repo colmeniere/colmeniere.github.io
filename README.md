@@ -99,7 +99,7 @@ Todo lo de su página está en `src/content/direccion/laura-lopez-barrera.md`:
 - Si un apartado está vacío o comentado, no aparece en la web.
 - Sus fotos van en `public/assets/images/laura/`.
 
-En cada obra, la línea `creator: "Laura López Barrera"` muestra "Una creación de Laura López Barrera" con un enlace a su página.
+En cada obra, la línea `creator: "Laura Barrera"` muestra "Una creación de Laura Barrera" con un enlace a su página. Escribe su nombre igual que en la línea `name:` de su página (Laura Barrera), o el enlace no aparece. En la web se usa siempre "Laura Barrera"; el nombre completo, Laura López Barrera, solo aparece en sus biografías.
 
 ## Actualizar una obra
 

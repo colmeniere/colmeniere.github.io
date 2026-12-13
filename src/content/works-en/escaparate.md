@@ -20,11 +20,11 @@ availability: "Available"
 # Si cambias la ficha en el archivo español, cámbiala también aquí.
 credits:
   - role: "Choreography"
-    name: "Laura López Barrera"
+    name: "Laura Barrera"
   - role: "Stage management"
     name: "Rocío Suárez and Rubén Gijón"
   - role: "Costume design"
-    name: "Laura López Barrera"
+    name: "Laura Barrera"
   - role: "Set design"
     name: "Miguel López"
   - role: "Photography"

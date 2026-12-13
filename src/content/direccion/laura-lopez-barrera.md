@@ -1,14 +1,14 @@
 ---
-# Página de Laura López Barrera: /laura-lopez-barrera/
+# Página de Laura Barrera: /laura-lopez-barrera/
 # Cambia los textos entre comillas. Si una sección no tiene contenido, borra sus líneas
 # o déjala comentada con # y no aparecerá en la web.
 
-name: "Laura López Barrera"
+name: "Laura Barrera"
 role: "Coreógrafa, bailarina y directora de La Colmena CIA"
 
 portrait:
   src: "/assets/images/coreografa.jpg"
-  alt: "Laura López Barrera en escena con vestido rojo, la cabeza echada hacia atrás"
+  alt: "Laura Barrera en escena con vestido rojo, la cabeza echada hacia atrás"
 portraitCredit: "Foto: archivo de compañía"
 
 # Frase de Laura, en primera persona. Aparece en grande en su página y en la portada.
@@ -39,16 +39,16 @@ timeline:
 # Fotos de Laura (retratos, ensayos, escena). Ponlas en public/assets/images/laura/
 gallery:
   - src: "/assets/images/escaparate/Escaparate_8.jpg"
-    alt: "Laura López Barrera bailando un solo con falda roja bajo un foco"
+    alt: "Laura Barrera bailando un solo con falda roja bajo un foco"
   - src: "/assets/images/escaparate/Escaparate_9.jpg"
-    alt: "Laura López Barrera dentro de una estructura metálica, iluminada de lado"
+    alt: "Laura Barrera dentro de una estructura metálica, iluminada de lado"
   - src: "/assets/images/coreografa.jpg"
-    alt: "Laura López Barrera sobre un banco de madera, con vestido rojo"
+    alt: "Laura Barrera sobre un banco de madera, con vestido rojo"
 galleryCredit: "Fotografías: Carlos Zijdeveld"
 
 # Vídeo de Laura bailando o una entrevista (enlace de YouTube).
 # video:
-#   label: "Laura López Barrera — solo"
+#   label: "Laura Barrera — solo"
 #   youtubeUrl: "https://youtu.be/XXXXXXXX"
 
 # Citas de prensa o programadores sobre Laura.
