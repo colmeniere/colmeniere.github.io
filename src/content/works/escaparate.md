@@ -13,15 +13,15 @@ cardDescription: "ESCAPARATE retrata una sociedad dominada por la apariencia, do
 synopsis: "ESCAPARATE retrata una sociedad dominada por la apariencia, donde la belleza y el juicio sustituyen a la emoción auténtica. En ese mundo pulido y frágil, el Flamenco irrumpe como un acto de verdad: un lenguaje que quiebra el envase y revela lo que no puede ocultarse. La pieza propone una experiencia intensa donde la danza se convierte en crítica, desvelando lo humano bajo la superficie."
 availability: "Disponible"
 featured: true
-creator: "Laura López Barrera"
+creator: "Laura Barrera"
 order: 1
 credits:
   - role: "Coreografía"
-    name: "Laura López Barrera"
+    name: "Laura Barrera"
   - role: "Regiduría"
     name: "Rocío Suárez y Rubén Gijón"
   - role: "Vestuario"
-    name: "Laura López Barrera"
+    name: "Laura Barrera"
   - role: "Escenografía"
     name: "Miguel López"
   - role: "Fotografía"

@@ -7,7 +7,7 @@ export const DEFAULT_LANG: Lang = 'es';
 export const pages = {
   home: { es: '/', en: '/en/' },
   works: { es: '/obras/', en: '/en/works/' },
-  director: { es: '/laura-lopez-barrera/', en: '/en/laura-lopez-barrera/' },
+  director: { es: '/laura-barrera/', en: '/en/laura-barrera/' },
   agenda: { es: '/agenda/', en: '/en/agenda/' },
   company: { es: '/compania/', en: '/en/company/' },
   contact: { es: '/contacto/', en: '/en/contact/' },

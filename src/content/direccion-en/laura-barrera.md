@@ -1,11 +1,11 @@
 ---
-# Versión en INGLÉS de src/content/direccion/laura-lopez-barrera.md
+# Versión en INGLÉS de src/content/direccion/laura-barrera.md
 # Solo hace falta escribir aquí los textos traducidos. Lo que no esté en este archivo
 # se muestra tal cual está en el archivo español (retrato, fotos, vídeo, Instagram...).
 # Las líneas con "REVISAR" son traducciones que conviene que revise alguien de la compañía.
 
 role: "Choreographer, dancer and director of La Colmena CIA"
-portraitAlt: "Laura López Barrera on stage in a red dress, head thrown back"
+portraitAlt: "Laura Barrera on stage in a red dress, head thrown back"
 portraitCredit: "Photo: company archive"
 
 # Frase de Laura en inglés (cuando exista la española, añade aquí su traducción).
@@ -32,11 +32,11 @@ timeline:
 
 gallery:
   - src: "/assets/images/escaparate/Escaparate_8.jpg"
-    alt: "Laura López Barrera dancing a solo in a red skirt under a spotlight"
+    alt: "Laura Barrera dancing a solo in a red skirt under a spotlight"
   - src: "/assets/images/escaparate/Escaparate_9.jpg"
-    alt: "Laura López Barrera inside a metal structure, lit from the side"
+    alt: "Laura Barrera inside a metal structure, lit from the side"
   - src: "/assets/images/coreografa.jpg"
-    alt: "Laura López Barrera on a wooden bench, in a red dress"
+    alt: "Laura Barrera on a wooden bench, in a red dress"
 galleryCredit: "Photos: Carlos Zijdeveld"
 ---
 

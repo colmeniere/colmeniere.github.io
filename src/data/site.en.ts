@@ -10,7 +10,7 @@ export const siteEn = {
     'La Colmena CIA is a dance company with its own artistic language, touring festivals and theatres in Spain and abroad.',
   navLinks: [
     { href: '/en/works/', label: 'Works' },
-    { href: '/en/laura-lopez-barrera/', label: 'Laura López Barrera' },
+    { href: '/en/laura-barrera/', label: 'Laura Barrera' },
     { href: '/en/agenda/', label: 'Tour dates' },
     { href: '/en/company/', label: 'Company' },
     // { href: '/en/gallery/', label: 'Gallery' },
